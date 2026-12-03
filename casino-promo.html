@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casino Promo · Aleh Tsiusiankou</title>
+<meta name="description" content="Six casino promo banners built as one system: dark gold stage, ruby dress and one prize object per scene.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #000; --surface: #111110; --tile: #1e1e1e; --fg: #fffbec; --muted: #8f8b80; --accent: #ff5f15; --line: #2a2926;
+  --font: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --fs-big: clamp(40px, 6vw, 96px);
+  --radius: 10px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+.wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+
+.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; background: linear-gradient(var(--bg) 60%, transparent); }
+.logo { color: var(--accent); }
+.btn { color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 16px; transition: background .25s, color .25s; }
+.btn:hover { background: var(--accent); color: var(--bg); }
+button.btn { font: inherit; letter-spacing: inherit; background: transparent; cursor: pointer; }
+
+.hero { padding-block: clamp(32px, 6vw, 88px) 32px; display: grid; gap: 20px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 18px; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs i { font-style: normal; color: var(--accent); }
+.hero h1 { margin: 0; font-size: var(--fs-big); font-weight: 500; line-height: .98; text-transform: uppercase; letter-spacing: -0.045em; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 32px; color: var(--muted); }
+.hero-meta b { color: var(--accent); font-weight: 500; }
+.hero p { margin: 0; max-width: 60ch; line-height: 1.35; letter-spacing: -0.02em; color: var(--muted); }
+
+.frame { border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.zoom { cursor: zoom-in; width: 100%; height: auto; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.frame:hover .zoom { transform: scale(1.015); }
+.frame.cut { background: radial-gradient(120% 120% at 30% 10%, #1b1a18, #0d0d0c); padding: clamp(12px, 3vw, 40px); }
+.frame.cut:hover .zoom { transform: scale(1.02); }
+.cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.cap span:last-child { color: var(--accent); text-align: right; }
+
+section.block { padding-top: clamp(48px, 7vw, 110px); }
+.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.block-head h2 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 500; text-transform: uppercase; letter-spacing: -0.04em; }
+.block-head span { color: var(--accent); font-variant-numeric: tabular-nums; }
+.note { margin: 0 0 24px; max-width: 62ch; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+.stack { display: grid; gap: 32px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+
+.group-note { margin: 0 0 24px; max-width: 66ch; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+.banners { display: grid; gap: 40px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.banners.one { grid-template-columns: minmax(0, 1fr); }
+.banners .full { grid-column: 1 / -1; }
+.banner { margin: 0; min-width: 0; }
+.banner .frame { background: var(--tile); }
+.banner .desc { margin: 8px 0 0; max-width: 66ch; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+@media (max-width: 760px) { .banners { grid-template-columns: minmax(0, 1fr); } }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.9); padding: 24px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; }
+.lb-close { position: absolute; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.marquee { display: block; overflow: hidden; padding-block: clamp(40px, 7vw, 96px); margin-top: 40px; }
+.marquee-track { display: flex; width: max-content; animation: slide 22s linear infinite; }
+.marquee span { font-size: var(--fs-big); line-height: 1; text-transform: uppercase; white-space: nowrap; padding-inline: .3em; transition: color .3s; }
+.marquee span::after { content: "•"; padding-left: .6em; }
+.marquee:hover span { color: var(--accent); }
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 0 24px; }
+.footer .copy { color: var(--accent); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+.tagline { color: var(--accent); font-size: clamp(18px, 2.2vw, 28px); letter-spacing: -0.03em; margin: 0; }
+.palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+.sw { border-radius: var(--radius); overflow: hidden; background: var(--tile); }
+.sw i { display: block; aspect-ratio: 16 / 9; }
+.sw div { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+.sw small { color: var(--muted); font-size: 12px; letter-spacing: -0.02em; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.rule { background: var(--surface); border-radius: var(--radius); padding: 20px; display: grid; gap: 10px; align-content: start; }
+.rule b { color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
+.rule h3 { margin: 0; font-size: 22px; font-weight: 500; text-transform: uppercase; letter-spacing: -0.04em; }
+.rule p { margin: 0; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--muted); font-size: 12px; letter-spacing: -0.01em; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.step { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.step b { color: var(--accent); font-weight: 500; }
+.step h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.04em; }
+.step p { margin: 0; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+/* equal heights in two-column rows */
+.banners:not(.one) .frame { aspect-ratio: 16 / 9; }
+.banners:not(.one) .frame img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) { .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rules { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="header wrap">
+  <a class="logo" href="home.html">Aleh Tsiusiankou</a>
+  <a class="btn" href="home.html#contact">Contact me</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><i>→</i><a href="home.html#works">Works</a><i>→</i><span>Casino promo</span></nav>
+    <div class="hero-meta"><b>Casino promo</b><span>iGaming</span><span>AI production</span><span id="total"></span></div>
+    <h1>Casino promo</h1>
+    <p class="tagline">Fortune looks good in red.</p>
+    <p>A set of six casino promo banners built as one system: a dark gold stage, a woman in a ruby dress and a single prize object in her hands or behind her shoulder. Every scene is different, the recipe stays the same, so a player recognises the brand before reading a word. Click a banner to see it large.</p>
+  </section>
+
+  <div class="wrap">
+    <section class="block" style="padding-top:8px">
+      <div class="banners one" id="hero-slot"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>The look</h2><span>Palette</span></div>
+      <p class="note">The old key art mixed hot oranges, reds and violets and lost the character in the background. The new palette is darker and calmer on purpose: warm black and bronze for the stage, glowing amber for light, and one saturated ruby reserved for the dress, so the hero is always the brightest, most colourful thing in the frame.</p>
+      <div class="palette" id="palette"></div>
+      <div class="rules">
+        <div class="rule"><b>01</b><h3>Gold stage</h3><p>The set keeps the same panels, perforated textures and glowing edges across all banners, only the big background object changes: cherry, chip, cards, horseshoe reel.</p></div>
+        <div class="rule"><b>02</b><h3>Ruby dress</h3><p>Satin or sequins, always red. Complementary to the gold, it gives a clean silhouette and makes the character pop even in a small thumbnail.</p></div>
+        <div class="rule"><b>03</b><h3>One prize prop</h3><p>Piggy bank, wallet, gift, cards or an open palm presenting the object. One idea per banner, with a calmer side kept free for the headline and the offer.</p></div>
+      </div>
+    </section>
+
+    <div id="groups"></div>
+
+    <section class="block">
+      <div class="block-head"><h2>How it was made</h2><span>AI pipeline</span></div>
+      <p class="note">The set was produced as a repeatable workflow, not as six one-off images, so a new banner of the same family takes minutes instead of days.</p>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Key art</h3><p>Start from an approved scene: pose, prop and background layout stay locked.</p></div>
+        <div class="step"><b>02</b><h3>New face</h3><p>A different, non-existent model-like face per banner, natural skin and a soft smile.</p></div>
+        <div class="step"><b>03</b><h3>Hair on demand</h3><p>Hairstyle is a separate input: black bob, ginger waves, sleek bun, chestnut or auburn, so no two banners look alike.</p></div>
+        <div class="step"><b>04</b><h3>Colour lock</h3><p>The background is recoloured to dark gold and the dress to ruby, then checked for separation and upscaled.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <a class="marquee" href="home.html" aria-label="Back to portfolio"><div class="marquee-track" id="mq"></div></a>
+</main>
+
+<footer class="footer wrap">
+  <div class="copy">© Aleh Tsiusiankou '26</div>
+  <a href="home.html">Back to portfolio</a>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Banner preview">
+  <button class="btn lb-close" id="lbc" type="button">Close</button>
+  <img id="lbi" alt="">
+</div>
+
+<script>
+const PALETTE = [
+  { name: "Warm black", hex: "#14100a" },
+  { name: "Antique gold", hex: "#c48a2c" },
+  { name: "Amber glow", hex: "#ff9d2e" },
+  { name: "Ruby dress", hex: "#d4162a" }
+];
+const BANNERS = [
+  { title: "Cherry Jackpot", src: "casino-promo/cherry-gear.webp", w: 2200, h: 1228, tags: ["Open hands", "Cherry & gear", "Wavy chestnut"],
+    desc: "The opening banner of the set. A smiling woman with both hands open, as if she just dropped the jackpot, stands between a giant gold cherry and a glowing gear. The fruit tells the slot story at a glance, and the dress is the only saturated red in a field of bronze and amber." },
+  { title: "Golden Piggy Bank", src: "casino-promo/piggy-bank.webp", w: 2200, h: 1228, tags: ["Piggy bank", "Cards & chips", "Dark waves"],
+    desc: "A glamorous brunette in a red sequin gown shows off a golden piggy bank, a ready metaphor for cashback and balance boosts. Floating chips and aces make a halo behind her, and the long sleeves and drop earrings add the premium touch." },
+  { title: "Cashback Wallet", src: "casino-promo/wallet.webp", w: 2200, h: 1228, tags: ["Quilted wallet", "Banknotes", "Copper hair"],
+    desc: "Copper hair, red lips and a quilted wallet with notes peeking out. The simplest composition of the set: a satin corset dress against vertical gold bars, with a big calm area on the left for the offer amount." },
+  { title: "Ace of Clubs", src: "casino-promo/cards-bob.webp", w: 2200, h: 1228, tags: ["Open palm", "Playing cards", "Black bob"],
+    desc: "A sharp black bob with a straight fringe gives the strongest silhouette in the series and breaks the wavy-hair habit of the first drafts. She presents glowing gold cards with an open palm, with a club chip lit behind her shoulder for live and table games." },
+  { title: "Welcome Gift", src: "casino-promo/gift-box.webp", w: 2200, h: 1320, tags: ["Gift box", "Red ribbon", "Low bun"],
+    desc: "A low bun and drop earrings give a polished, evening-out feel. The white gift box with a red satin bow is the brightest object in the frame, so the sign-up offer reads in half a second, even on a phone." },
+  { title: "Lucky Horseshoe", src: "casino-promo/horseshoe-reel.webp", w: 2200, h: 1258, tags: ["Strapless sequin", "Horseshoe reel", "Auburn waves"],
+    desc: "The most playful pose: a laughing woman in a red sequin dress with raised hands, and a huge glowing horseshoe reel behind her. Warm amber light on the right balances the cooler dark area on the left." }
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+document.getElementById("total").textContent = BANNERS.length + " banners";
+document.getElementById("mq").innerHTML = Array.from({ length: 8 }, () => "<span>Back to portfolio</span>").join("");
+document.getElementById("palette").innerHTML = PALETTE.map(p => `<div class="sw"><i style="background:${p.hex}"></i><div><span>${esc(p.name)}</span><small>${p.hex}</small></div></div>`).join("");
+
+const card = (b, i, full) => `<figure class="banner${full ? " full" : ""}">
+  <div class="frame"><img class="zoom" src="${esc(b.src)}" alt="${esc(b.title)}" width="${b.w}" height="${b.h}" ${i === 0 ? "" : 'loading="lazy"'}></div>
+  <figcaption class="cap"><span>${String(i + 1).padStart(2, "0")} · ${esc(b.title)}</span><span>Casino promo</span></figcaption>
+  <p class="desc">${esc(b.desc)}</p>
+  <div class="tags">${b.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div></figure>`;
+
+document.getElementById("hero-slot").innerHTML = card(BANNERS[0], 0, true);
+const groups = [
+  { title: "Prizes in hand", note: "Two banners where the prize is held in the hands: a piggy bank for cashback and a wallet for returning money. Different hair, the same ruby red, the same gold stage.", ids: [1, 2], layout: "" },
+  { title: "Cards and gifts", note: "A table-games banner and a welcome gift. These show the strongest contrast in the set: black hair against gold, and a white box against deep black.", ids: [3, 4], layout: "" },
+  { title: "Slots", note: "The closing banner brings the mood back to a slot machine: an energetic pose, sequins and a glowing horseshoe reel.", ids: [5], layout: "one" }
+];
+document.getElementById("groups").innerHTML = groups.map(g => `<section class="block"><div class="block-head"><h2>${esc(g.title)}</h2><span>${String(g.ids.length).padStart(2, "0")}</span></div>
+  <p class="group-note">${esc(g.note)}</p><div class="banners${g.layout ? " one" : ""}">${g.ids.map(i => card(BANNERS[i], i, false)).join("")}</div></section>`).join("");
+
+const lb = document.getElementById("lb"), lbi = document.getElementById("lbi");
+document.addEventListener("click", e => {
+  const img = e.target.closest("img.zoom"); if (!img) return;
+  lbi.src = img.src; lbi.alt = img.alt; lb.classList.add("open"); document.getElementById("lbc").focus();
+});
+const closeLb = () => lb.classList.remove("open");
+document.getElementById("lbc").addEventListener("click", closeLb);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+</script>
+</body>
+</html>

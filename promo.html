@@ -4,12 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Promo Banners · Aleh Tsiusiankou</title>
-<meta name="description" content="Promo banners for iGaming by campaign: Christmas, Easter and Summer promo, each with a short note on the idea behind it.">
+<meta name="description" content="Thirteen seasonal promo banners for an iGaming brand across Christmas, Easter and Summer: a different world per banner, one clear prize object, a calm area for copy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
-
 :root {
   --bg: #000; --surface: #111110; --tile: #1e1e1e; --fg: #fffbec; --muted: #8f8b80; --accent: #ff5f15; --line: #2a2926;
   --font: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
@@ -80,6 +79,38 @@ section.block { padding-top: clamp(48px, 7vw, 110px); }
 .footer .copy { color: var(--accent); }
 @keyframes slide { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+.tagline { color: var(--accent); font-size: clamp(18px, 2.2vw, 28px); letter-spacing: -0.03em; margin: 0; }
+@media (max-width: 700px) { .stats { grid-template-columns: minmax(0, 1fr); } }
+.palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+.sw { border-radius: var(--radius); overflow: hidden; background: var(--tile); }
+.sw i { display: block; aspect-ratio: 16 / 9; }
+.sw div { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; }
+.sw small { color: var(--muted); font-size: 12px; letter-spacing: -0.02em; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.rule { background: var(--surface); border-radius: var(--radius); padding: 20px; display: grid; gap: 10px; align-content: start; }
+.rule b { color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
+.rule h3 { margin: 0; font-size: 22px; font-weight: 500; text-transform: uppercase; letter-spacing: -0.04em; }
+.rule p { margin: 0; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tags span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; color: var(--muted); font-size: 12px; letter-spacing: -0.01em; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+.step { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; align-content: start; }
+.step b { color: var(--accent); font-weight: 500; }
+.step h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.04em; }
+.step p { margin: 0; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+/* equal heights in two-column rows */
+.banners:not(.one) .banner:not(.full) .frame { aspect-ratio: 16 / 9; }
+.banners:not(.one) .banner:not(.full) .frame img { width: 100%; height: 100%; object-fit: cover; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.stat { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 4px; }
+.stat b { font-size: clamp(40px, 5vw, 72px); font-weight: 500; line-height: 1; letter-spacing: -0.05em; color: var(--accent); }
+.stat span { color: var(--muted); }
+.pal { display: flex; gap: 8px; margin: 0 0 24px; flex-wrap: wrap; }
+.pal span { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px 5px 6px; color: var(--muted); font-size: 12px; }
+.pal i { width: 16px; height: 16px; border-radius: 50%; display: block; }
+@media (max-width: 900px) { .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rules { grid-template-columns: minmax(0, 1fr); } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -91,12 +122,30 @@ section.block { padding-top: clamp(48px, 7vw, 110px); }
 <main>
   <section class="hero wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><i>→</i><a href="home.html#works">Works</a><i>→</i><span>Promo banners</span></nav>
-    <div class="hero-meta"><b>Promo</b><span>iGaming</span><span id="total"></span></div>
+    <div class="hero-meta"><b>Promo</b><span>iGaming</span><span>Christmas · Easter · Summer</span><span id="total"></span></div>
     <h1>Promo banners</h1>
-    <p>Seasonal promo banners for an iGaming brand, grouped by campaign: Christmas, Easter and summer. Each banner tells a small story around one clear prize object, reads at a glance and, in most cases, leaves a calmer area for the headline and offer copy. Click a banner to see it large.</p>
+    <p class="tagline">One prize. A different world every time.</p>
+    <p>Seasonal promo banners for an iGaming brand, grouped by campaign. Each one drops a small story into a new setting, from a Greek sky to a stone-age cave, and keeps a single rule: one clear prize object, warm light on the characters and a calm area left free for the headline and offer. Click a banner to see it large.</p>
   </section>
 
-  <div id="groups" class="wrap"></div>
+  <div class="wrap">
+    <section class="block" style="padding-top:8px">
+      <div class="banners one" id="hero-slot"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>The recipe</h2><span>Every banner</span></div>
+      <p class="note">Thirteen banners, three campaigns and thirteen different worlds. What makes them one family is not the setting but the recipe behind each frame.</p>
+      <div class="rules">
+        <div class="rule"><b>01</b><h3>One prize object</h3><p>A gift, a golden egg or a drink in hand: the prize is the brightest, most detailed thing in the frame, so the offer is understood before any text is read.</p></div>
+        <div class="rule"><b>02</b><h3>A world per banner</h3><p>Myth, ice cave, jungle, yacht, rooftop pool. A new setting keeps the feed fresh and gives every campaign dozens of story hooks, while the characters stay friendly and readable.</p></div>
+        <div class="rule"><b>03</b><h3>Room for copy</h3><p>Wide formats with a calmer, darker or plainer side left free for the headline, the amount and the button, so a designer can drop copy in without covering a face.</p></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <div id="groups"></div>
+  </div>
 
   <a class="marquee" href="home.html" aria-label="Back to portfolio"><div class="marquee-track" id="mq"></div></a>
 </main>
@@ -112,45 +161,57 @@ section.block { padding-top: clamp(48px, 7vw, 110px); }
 </div>
 
 <script>
-/* Each group: title, note, layout ("one" = single column, "mixed" = first banner full width, the rest in two columns). */
 const GROUPS = [
   { title: "Christmas", layout: "one",
+    pal: [["Violet night", "#2b1d52"], ["Peach glow", "#f7a98b"], ["Holly green", "#1f8a5b"], ["Gift red", "#c8283a"]],
     note: "Seven Christmas banners, each set in a different world: myth, ice cave, vintage ballroom, fantasy cathedral, snowy farm, tropical beach and the stone age. One rule runs through all of them: a single clear prize prop, usually a gift, warm light on the characters and a calmer area kept free for copy.",
     items: [
-      { title: "Greek gift in the clouds", src: "banners/christmas-01.webp", w: 2048, h: 512, desc: "A mythic take on Christmas: a goddess in an emerald chiton receives a golden, laurel-patterned gift from a hero in a fur-trimmed cape, while Santa's sleigh crosses the sky behind them. Peach clouds against deep violet add warmth, and the empty violet side is left clear for the headline." },
-      { title: "Elf and yeti ice cave", src: "banners/christmas-02.webp", w: 2280, h: 464, desc: "An elf and a friendly yeti guard a red gift box overflowing with gold nuggets inside a frozen cave. Cold blue rock and icicles contrast with the warm gold and the green and red elf outfit, so the prize is the first thing the eye lands on." },
-      { title: "Gold gifts by the tree", src: "banners/christmas-03.webp", w: 2046, h: 512, desc: "A glamorous, realistic take for a premium audience: a couple in velvet and gold silk hold gold boxes of cash beside a glowing tree in a teal vintage room. Burgundy, gold and teal keep the look rich and cinematic, and the calmer left half gives room for copy." },
-      { title: "Elf mage cathedral", src: "banners/christmas-04.webp", w: 2320, h: 464, desc: "A fantasy elf mage conjures a floating gift wrapped in cyan magic inside a snowy gothic cathedral. The cool violet palette has a single glowing teal focal point that pulls the eye to the gift, and the plain left side is reserved for text." },
-      { title: "Snowy farm wreath", src: "banners/christmas-05.webp", w: 2022, h: 512, desc: "A cozy farm Christmas: a smiling farmer in a knit sweater holds up a red bauble over a table of gifts and a holly wreath, with a pink barn and snowy fields behind him. A soft pastel sky and warm characters suit a casual, family-friendly game." },
-      { title: "Santa crab on the beach", src: "banners/christmas-06.webp", w: 2320, h: 464, desc: "A Christmas for the other hemisphere: a crab in a Santa hat and candy-cane scarf waves beside a sack of gifts half buried in the sand, among palms with string lights. Bright tropical blue and sand yellow keep it playful, and a blue gradient on the left holds the copy." },
-      { title: "Stone age Christmas tree", src: "banners/christmas-07.webp", w: 2052, h: 512, desc: "A cave couple decorate a Christmas tree made of stacked boulders with ribbons, gifts and a star. Warm earth tones and rounded, chunky shapes keep the humour light and the gifts easy to read." }
+      { title: "Greek gift in the clouds", src: "banners/christmas-01.webp", w: 2048, h: 512, tags: ["Myth", "Golden gift", "Peach & violet"], desc: "A mythic take on Christmas: a goddess in an emerald chiton receives a golden, laurel-patterned gift from a hero in a fur-trimmed cape, while Santa's sleigh crosses the sky behind them. Peach clouds against deep violet add warmth, and the empty violet side is left clear for the headline." },
+      { title: "Elf and yeti ice cave", src: "banners/christmas-02.webp", w: 2280, h: 464, tags: ["Fantasy", "Gold nuggets", "Ice blue"], desc: "An elf and a friendly yeti guard a red gift box overflowing with gold nuggets inside a frozen cave. Cold blue rock and icicles contrast with the warm gold and the green and red elf outfit, so the prize is the first thing the eye lands on." },
+      { title: "Gold gifts by the tree", src: "banners/christmas-03.webp", w: 2046, h: 512, tags: ["Premium", "Realistic", "Burgundy & teal"], desc: "A glamorous, realistic take for a premium audience: a couple in velvet and gold silk hold gold boxes of cash beside a glowing tree in a teal vintage room. Burgundy, gold and teal keep the look rich and cinematic, and the calmer left half gives room for copy." },
+      { title: "Elf mage cathedral", src: "banners/christmas-04.webp", w: 2320, h: 464, tags: ["Fantasy", "Magic gift", "Cold violet"], desc: "A fantasy elf mage conjures a floating gift wrapped in cyan magic inside a snowy gothic cathedral. The cool violet palette has a single glowing teal focal point that pulls the eye to the gift, and the plain left side is reserved for text." },
+      { title: "Snowy farm wreath", src: "banners/christmas-05.webp", w: 2022, h: 512, tags: ["Cozy", "Family-friendly", "Pastel sky"], desc: "A cozy farm Christmas: a smiling farmer in a knit sweater holds up a red bauble over a table of gifts and a holly wreath, with a pink barn and snowy fields behind him. A soft pastel sky and warm characters suit a casual, family-friendly game." },
+      { title: "Santa crab on the beach", src: "banners/christmas-06.webp", w: 2320, h: 464, tags: ["Playful", "Tropical", "Sand & blue"], desc: "A Christmas for the other hemisphere: a crab in a Santa hat and candy-cane scarf waves beside a sack of gifts half buried in the sand, among palms with string lights. Bright tropical blue and sand yellow keep it playful, and a blue gradient on the left holds the copy." },
+      { title: "Stone age Christmas tree", src: "banners/christmas-07.webp", w: 2052, h: 512, tags: ["Humour", "Chunky shapes", "Earth tones"], desc: "A cave couple decorate a Christmas tree made of stacked boulders with ribbons, gifts and a star. Warm earth tones and rounded, chunky shapes keep the humour light and the gifts easy to read." }
     ] },
   { title: "Easter", layout: "mixed",
+    pal: [["Rose pink", "#d98aa0"], ["Moss green", "#5a7a4a"], ["Egg gold", "#e2b04a"], ["Sea blue", "#1f5d8c"]],
     note: "Three Easter banners built around a golden or patterned egg as the prize. The tone moves from romantic to luxurious to adventurous, while the egg stays the brightest, most detailed object in every frame.",
     items: [
-      { title: "Rose garden egg", src: "banners/easter-01.webp", w: 1574, h: 672, desc: "A man offers a jewelled golden egg to a woman with a flower crown and a white rabbit in her lap, in a rose garden at dusk. Muted greens and soft pink roses set a romantic, premium mood, and the egg is the single bright accent." },
-      { title: "Yacht golden egg", src: "banners/easter-02.webp", w: 1440, h: 720, desc: "On a yacht deck, a man presents a golden egg set with rubies. Glossy white seating, a deep blue sea and warm wood create an aspirational luxury mood, and the tight crop keeps the egg and both faces in focus." },
-      { title: "Jungle treasure map", src: "banners/easter-03.webp", w: 1440, h: 720, desc: "An explorer in goggles unrolls a map with a glowing rabbit-shaped route next to a giant, charged, patterned egg in a jungle. Teal against orange keeps the scene vivid, and a rabbit peeking from the leaves rewards a second look." }
+      { title: "Rose garden egg", src: "banners/easter-01.webp", w: 1574, h: 672, tags: ["Romantic", "Jewelled egg", "Dusk garden"], desc: "A man offers a jewelled golden egg to a woman with a flower crown and a white rabbit in her lap, in a rose garden at dusk. Muted greens and soft pink roses set a romantic, premium mood, and the egg is the single bright accent." },
+      { title: "Yacht golden egg", src: "banners/easter-02.webp", w: 1440, h: 720, tags: ["Luxury", "Ruby egg", "Deep blue"], desc: "On a yacht deck, a man presents a golden egg set with rubies. Glossy white seating, a deep blue sea and warm wood create an aspirational luxury mood, and the tight crop keeps the egg and both faces in focus." },
+      { title: "Jungle treasure map", src: "banners/easter-03.webp", w: 1440, h: 720, tags: ["Adventure", "Charged egg", "Teal & orange"], desc: "An explorer in goggles unrolls a map with a glowing rabbit-shaped route next to a giant, charged, patterned egg in a jungle. Teal against orange keeps the scene vivid, and a rabbit peeking from the leaves rewards a second look." }
     ] },
   { title: "Summer promo", layout: "mixed",
+    pal: [["Bay blue", "#2f8fd0"], ["Marble cream", "#efe3cf"], ["Coral silk", "#f2705e"], ["Night pool", "#18c7c0"]],
     note: "Three summer banners with a premium resort mood: a royal terrace, a night pool and a daytime lounger. Water is the common thread, and each scene keeps a clear light and colour contrast so the characters stand out from the background.",
     items: [
-      { title: "Royal terrace", src: "banners/summer-01.webp", w: 1365, h: 768, desc: "A royal couple in sapphire blue and burgundy toast with golden goblets on a marble terrace above a sunlit bay. Painterly light and a bright Mediterranean blue give a classic, regal summer feel." },
-      { title: "Rooftop pool night", src: "banners/summer-02.webp", w: 1266, h: 832, desc: "A night rooftop pool: a woman with a cocktail on a lounger and a man on a pink flamingo float against a dark city skyline. The neon turquoise pool on deep, dark tones makes the water the focal point." },
-      { title: "Poolside palms", src: "banners/summer-03.webp", w: 1440, h: 720, desc: "A confident man with a drink lounges by the pool, with a woman in coral silk behind him, framed by tall palms under a clear blue sky. A strong portrait crop and a cool and warm colour contrast give a premium resort feel." }
+      { title: "Royal terrace", src: "banners/summer-01.webp", w: 1365, h: 768, tags: ["Regal", "Golden goblets", "Mediterranean"], desc: "A royal couple in sapphire blue and burgundy toast with golden goblets on a marble terrace above a sunlit bay. Painterly light and a bright Mediterranean blue give a classic, regal summer feel." },
+      { title: "Rooftop pool night", src: "banners/summer-02.webp", w: 1266, h: 832, tags: ["Night", "Neon pool", "City skyline"], desc: "A night rooftop pool: a woman with a cocktail on a lounger and a man on a pink flamingo float against a dark city skyline. The neon turquoise pool on deep, dark tones makes the water the focal point." },
+      { title: "Poolside palms", src: "banners/summer-03.webp", w: 1440, h: 720, tags: ["Daytime", "Portrait crop", "Cool & warm"], desc: "A confident man with a drink lounges by the pool, with a woman in coral silk behind him, framed by tall palms under a clear blue sky. A strong portrait crop and a cool and warm colour contrast give a premium resort feel." }
     ] }
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const root = document.getElementById("groups");
-document.getElementById("total").textContent = GROUPS.reduce((n, g) => n + g.items.length, 0) + " banners";
+const total = GROUPS.reduce((n, g) => n + g.items.length, 0);
+document.getElementById("total").textContent = total + " banners";
 document.getElementById("mq").innerHTML = Array.from({ length: 8 }, () => "<span>Back to portfolio</span>").join("");
+document.getElementById("stats").innerHTML = [[total, "banners in total"], [GROUPS.length, "seasonal campaigns"], [total, "different worlds, one recipe"]].map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
 
-root.innerHTML = GROUPS.map(g => `<section class="block"><div class="block-head"><h2>${esc(g.title)}</h2><span>${String(g.items.length).padStart(2, "0")}</span></div>
-  <p class="group-note">${esc(g.note)}</p><div class="banners${g.layout === "one" ? " one" : ""}">` +
-  g.items.map((b, i) => `<figure class="banner${g.layout === "mixed" && i === 0 ? " full" : ""}">
-    <div class="frame"><img class="zoom" src="${esc(b.src)}" alt="${esc(b.title)}" width="${b.w}" height="${b.h}" loading="lazy"></div>
-    <figcaption class="cap"><span>${esc(b.title)}</span><span>${esc(g.title)}</span></figcaption>
-    <p class="desc">${esc(b.desc)}</p></figure>`).join("") + `</div></section>`).join("");
+let n = 0;
+const card = (b, g, full) => { n++; return `<figure class="banner${full ? " full" : ""}">
+  <div class="frame"><img class="zoom" src="${esc(b.src)}" alt="${esc(b.title)}" width="${b.w}" height="${b.h}" ${n === 1 ? "" : 'loading="lazy"'}></div>
+  <figcaption class="cap"><span>${String(n).padStart(2, "0")} · ${esc(b.title)}</span><span>${esc(g)}</span></figcaption>
+  <p class="desc">${esc(b.desc)}</p>
+  <div class="tags">${b.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div></figure>`; };
+
+document.getElementById("hero-slot").innerHTML = card(GROUPS[0].items[0], "Christmas", true);
+document.getElementById("groups").innerHTML = GROUPS.map((g, gi) => {
+  const items = gi === 0 ? g.items.slice(1) : g.items;
+  return `<section class="block"><div class="block-head"><h2>${esc(g.title)}</h2><span>${String(g.items.length).padStart(2, "0")}</span></div>
+  <p class="group-note">${esc(g.note)}</p>
+  <div class="pal">${g.pal.map(p => `<span><i style="background:${p[1]}"></i>${esc(p[0])}</span>`).join("")}</div>
+  <div class="banners${g.layout === "one" ? " one" : ""}">` +
+  items.map((b, i) => card(b, g.title, g.layout === "mixed" && i === 0)).join("") + `</div></section>`; }).join("");
 
 const lb = document.getElementById("lb"), lbi = document.getElementById("lbi");
 document.addEventListener("click", e => {
