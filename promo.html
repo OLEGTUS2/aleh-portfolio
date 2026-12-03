@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Promo Banners · Aleh Tsiusiankou</title>
+<meta name="description" content="Promo banners for iGaming by campaign: Christmas, Easter and Summer promo, each with a short note on the idea behind it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+
+:root {
+  --bg: #000; --surface: #111110; --tile: #1e1e1e; --fg: #fffbec; --muted: #8f8b80; --accent: #ff5f15; --line: #2a2926;
+  --font: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --fs-big: clamp(40px, 6vw, 96px);
+  --radius: 10px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+.wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+
+.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; background: linear-gradient(var(--bg) 60%, transparent); }
+.logo { color: var(--accent); }
+.btn { color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 16px; transition: background .25s, color .25s; }
+.btn:hover { background: var(--accent); color: var(--bg); }
+button.btn { font: inherit; letter-spacing: inherit; background: transparent; cursor: pointer; }
+
+.hero { padding-block: clamp(32px, 6vw, 88px) 32px; display: grid; gap: 20px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 18px; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs i { font-style: normal; color: var(--accent); }
+.hero h1 { margin: 0; font-size: var(--fs-big); font-weight: 500; line-height: .98; text-transform: uppercase; letter-spacing: -0.045em; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 32px; color: var(--muted); }
+.hero-meta b { color: var(--accent); font-weight: 500; }
+.hero p { margin: 0; max-width: 60ch; line-height: 1.35; letter-spacing: -0.02em; color: var(--muted); }
+
+.frame { border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.zoom { cursor: zoom-in; width: 100%; height: auto; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.frame:hover .zoom { transform: scale(1.015); }
+.frame.cut { background: radial-gradient(120% 120% at 30% 10%, #1b1a18, #0d0d0c); padding: clamp(12px, 3vw, 40px); }
+.frame.cut:hover .zoom { transform: scale(1.02); }
+.cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.cap span:last-child { color: var(--accent); text-align: right; }
+
+section.block { padding-top: clamp(48px, 7vw, 110px); }
+.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.block-head h2 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 500; text-transform: uppercase; letter-spacing: -0.04em; }
+.block-head span { color: var(--accent); font-variant-numeric: tabular-nums; }
+.note { margin: 0 0 24px; max-width: 62ch; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+.stack { display: grid; gap: 32px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+
+.group-note { margin: 0 0 24px; max-width: 66ch; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+.banners { display: grid; gap: 40px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.banners.one { grid-template-columns: minmax(0, 1fr); }
+.banners .full { grid-column: 1 / -1; }
+.banner { margin: 0; min-width: 0; }
+.banner .frame { background: var(--tile); }
+.banner .desc { margin: 8px 0 0; max-width: 66ch; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+@media (max-width: 760px) { .banners { grid-template-columns: minmax(0, 1fr); } }
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.9); padding: 24px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; }
+.lb-close { position: absolute; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.marquee { display: block; overflow: hidden; padding-block: clamp(40px, 7vw, 96px); margin-top: 40px; }
+.marquee-track { display: flex; width: max-content; animation: slide 22s linear infinite; }
+.marquee span { font-size: var(--fs-big); line-height: 1; text-transform: uppercase; white-space: nowrap; padding-inline: .3em; transition: color .3s; }
+.marquee span::after { content: "•"; padding-left: .6em; }
+.marquee:hover span { color: var(--accent); }
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 0 24px; }
+.footer .copy { color: var(--accent); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="header wrap">
+  <a class="logo" href="home.html">Aleh Tsiusiankou</a>
+  <a class="btn" href="home.html#contact">Contact me</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><i>→</i><a href="home.html#works">Works</a><i>→</i><span>Promo banners</span></nav>
+    <div class="hero-meta"><b>Promo</b><span>iGaming</span><span id="total"></span></div>
+    <h1>Promo banners</h1>
+    <p>Seasonal promo banners for an iGaming brand, grouped by campaign: Christmas, Easter and summer. Each banner tells a small story around one clear prize object, reads at a glance and, in most cases, leaves a calmer area for the headline and offer copy. Click a banner to see it large.</p>
+  </section>
+
+  <div id="groups" class="wrap"></div>
+
+  <a class="marquee" href="home.html" aria-label="Back to portfolio"><div class="marquee-track" id="mq"></div></a>
+</main>
+
+<footer class="footer wrap">
+  <div class="copy">© Aleh Tsiusiankou '26</div>
+  <a href="home.html">Back to portfolio</a>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Banner preview">
+  <button class="btn lb-close" id="lbc" type="button">Close</button>
+  <img id="lbi" alt="">
+</div>
+
+<script>
+/* Each group: title, note, layout ("one" = single column, "mixed" = first banner full width, the rest in two columns). */
+const GROUPS = [
+  { title: "Christmas", layout: "one",
+    note: "Seven Christmas banners, each set in a different world: myth, ice cave, vintage ballroom, fantasy cathedral, snowy farm, tropical beach and the stone age. One rule runs through all of them: a single clear prize prop, usually a gift, warm light on the characters and a calmer area kept free for copy.",
+    items: [
+      { title: "Greek gift in the clouds", src: "banners/christmas-01.webp", w: 2048, h: 512, desc: "A mythic take on Christmas: a goddess in an emerald chiton receives a golden, laurel-patterned gift from a hero in a fur-trimmed cape, while Santa's sleigh crosses the sky behind them. Peach clouds against deep violet add warmth, and the empty violet side is left clear for the headline." },
+      { title: "Elf and yeti ice cave", src: "banners/christmas-02.webp", w: 2280, h: 464, desc: "An elf and a friendly yeti guard a red gift box overflowing with gold nuggets inside a frozen cave. Cold blue rock and icicles contrast with the warm gold and the green and red elf outfit, so the prize is the first thing the eye lands on." },
+      { title: "Gold gifts by the tree", src: "banners/christmas-03.webp", w: 2046, h: 512, desc: "A glamorous, realistic take for a premium audience: a couple in velvet and gold silk hold gold boxes of cash beside a glowing tree in a teal vintage room. Burgundy, gold and teal keep the look rich and cinematic, and the calmer left half gives room for copy." },
+      { title: "Elf mage cathedral", src: "banners/christmas-04.webp", w: 2320, h: 464, desc: "A fantasy elf mage conjures a floating gift wrapped in cyan magic inside a snowy gothic cathedral. The cool violet palette has a single glowing teal focal point that pulls the eye to the gift, and the plain left side is reserved for text." },
+      { title: "Snowy farm wreath", src: "banners/christmas-05.webp", w: 2022, h: 512, desc: "A cozy farm Christmas: a smiling farmer in a knit sweater holds up a red bauble over a table of gifts and a holly wreath, with a pink barn and snowy fields behind him. A soft pastel sky and warm characters suit a casual, family-friendly game." },
+      { title: "Santa crab on the beach", src: "banners/christmas-06.webp", w: 2320, h: 464, desc: "A Christmas for the other hemisphere: a crab in a Santa hat and candy-cane scarf waves beside a sack of gifts half buried in the sand, among palms with string lights. Bright tropical blue and sand yellow keep it playful, and a blue gradient on the left holds the copy." },
+      { title: "Stone age Christmas tree", src: "banners/christmas-07.webp", w: 2052, h: 512, desc: "A cave couple decorate a Christmas tree made of stacked boulders with ribbons, gifts and a star. Warm earth tones and rounded, chunky shapes keep the humour light and the gifts easy to read." }
+    ] },
+  { title: "Easter", layout: "mixed",
+    note: "Three Easter banners built around a golden or patterned egg as the prize. The tone moves from romantic to luxurious to adventurous, while the egg stays the brightest, most detailed object in every frame.",
+    items: [
+      { title: "Rose garden egg", src: "banners/easter-01.webp", w: 1574, h: 672, desc: "A man offers a jewelled golden egg to a woman with a flower crown and a white rabbit in her lap, in a rose garden at dusk. Muted greens and soft pink roses set a romantic, premium mood, and the egg is the single bright accent." },
+      { title: "Yacht golden egg", src: "banners/easter-02.webp", w: 1440, h: 720, desc: "On a yacht deck, a man presents a golden egg set with rubies. Glossy white seating, a deep blue sea and warm wood create an aspirational luxury mood, and the tight crop keeps the egg and both faces in focus." },
+      { title: "Jungle treasure map", src: "banners/easter-03.webp", w: 1440, h: 720, desc: "An explorer in goggles unrolls a map with a glowing rabbit-shaped route next to a giant, charged, patterned egg in a jungle. Teal against orange keeps the scene vivid, and a rabbit peeking from the leaves rewards a second look." }
+    ] },
+  { title: "Summer promo", layout: "mixed",
+    note: "Three summer banners with a premium resort mood: a royal terrace, a night pool and a daytime lounger. Water is the common thread, and each scene keeps a clear light and colour contrast so the characters stand out from the background.",
+    items: [
+      { title: "Royal terrace", src: "banners/summer-01.webp", w: 1365, h: 768, desc: "A royal couple in sapphire blue and burgundy toast with golden goblets on a marble terrace above a sunlit bay. Painterly light and a bright Mediterranean blue give a classic, regal summer feel." },
+      { title: "Rooftop pool night", src: "banners/summer-02.webp", w: 1266, h: 832, desc: "A night rooftop pool: a woman with a cocktail on a lounger and a man on a pink flamingo float against a dark city skyline. The neon turquoise pool on deep, dark tones makes the water the focal point." },
+      { title: "Poolside palms", src: "banners/summer-03.webp", w: 1440, h: 720, desc: "A confident man with a drink lounges by the pool, with a woman in coral silk behind him, framed by tall palms under a clear blue sky. A strong portrait crop and a cool and warm colour contrast give a premium resort feel." }
+    ] }
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const root = document.getElementById("groups");
+document.getElementById("total").textContent = GROUPS.reduce((n, g) => n + g.items.length, 0) + " banners";
+document.getElementById("mq").innerHTML = Array.from({ length: 8 }, () => "<span>Back to portfolio</span>").join("");
+
+root.innerHTML = GROUPS.map(g => `<section class="block"><div class="block-head"><h2>${esc(g.title)}</h2><span>${String(g.items.length).padStart(2, "0")}</span></div>
+  <p class="group-note">${esc(g.note)}</p><div class="banners${g.layout === "one" ? " one" : ""}">` +
+  g.items.map((b, i) => `<figure class="banner${g.layout === "mixed" && i === 0 ? " full" : ""}">
+    <div class="frame"><img class="zoom" src="${esc(b.src)}" alt="${esc(b.title)}" width="${b.w}" height="${b.h}" loading="lazy"></div>
+    <figcaption class="cap"><span>${esc(b.title)}</span><span>${esc(g.title)}</span></figcaption>
+    <p class="desc">${esc(b.desc)}</p></figure>`).join("") + `</div></section>`).join("");
+
+const lb = document.getElementById("lb"), lbi = document.getElementById("lbi");
+document.addEventListener("click", e => {
+  const img = e.target.closest("img.zoom"); if (!img) return;
+  lbi.src = img.src; lbi.alt = img.alt; lb.classList.add("open"); document.getElementById("lbc").focus();
+});
+const closeLb = () => lb.classList.remove("open");
+document.getElementById("lbc").addEventListener("click", closeLb);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+</script>
+</body>
+</html>

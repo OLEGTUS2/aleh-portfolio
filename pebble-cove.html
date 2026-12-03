@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pebble Cove · Aleh Tsiusiankou</title>
+<meta name="description" content="Pebble Cove: an AI-built art pack for a match-3 and renovation game. Key art, characters, tiles, boosters, obstacles, backgrounds and a room renovation before and after.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #000; --surface: #111110; --tile: #1e1e1e; --fg: #fffbec; --muted: #8f8b80; --accent: #ff5f15; --line: #2a2926;
+  --font: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --fs-big: clamp(40px, 6vw, 96px);
+  --radius: 10px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { display: block; max-width: 100%; }
+.wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+
+.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; background: linear-gradient(var(--bg) 60%, transparent); }
+.logo { color: var(--accent); }
+.btn { color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 16px; transition: background .25s, color .25s; }
+.btn:hover { background: var(--accent); color: var(--bg); }
+button.btn { font: inherit; letter-spacing: inherit; background: transparent; cursor: pointer; }
+
+.hero { padding-block: clamp(32px, 6vw, 88px) 32px; display: grid; gap: 20px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 18px; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs i { font-style: normal; color: var(--accent); }
+.hero h1 { margin: 0; font-size: var(--fs-big); font-weight: 500; line-height: .98; text-transform: uppercase; letter-spacing: -0.045em; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 32px; color: var(--muted); }
+.hero-meta b { color: var(--accent); font-weight: 500; }
+.hero p { margin: 0; max-width: 60ch; line-height: 1.35; letter-spacing: -0.02em; color: var(--muted); }
+
+.frame { border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.zoom { cursor: zoom-in; width: 100%; height: auto; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.frame:hover .zoom { transform: scale(1.015); }
+.frame.cut { background: radial-gradient(120% 120% at 30% 10%, #1b1a18, #0d0d0c); padding: clamp(12px, 3vw, 40px); }
+.frame.cut:hover .zoom { transform: scale(1.02); }
+.cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.cap span:last-child { color: var(--accent); text-align: right; }
+
+section.block { padding-top: clamp(48px, 7vw, 110px); }
+.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 24px; }
+.block-head h2 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 500; text-transform: uppercase; letter-spacing: -0.04em; }
+.block-head span { color: var(--accent); font-variant-numeric: tabular-nums; }
+.note { margin: 0 0 24px; max-width: 62ch; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; }
+.stack { display: grid; gap: 32px; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* Renovation compare */
+.reno { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: start; }
+.cmp { position: relative; aspect-ratio: 1100 / 1959; border-radius: var(--radius); overflow: hidden; background: var(--surface); user-select: none; touch-action: pan-y; }
+.cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cmp .after { clip-path: inset(0 0 0 var(--pos, 50%)); }
+.cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; background: var(--fg); transform: translateX(-1px); pointer-events: none; box-shadow: 0 0 12px rgba(0,0,0,.5); }
+.cmp .bar::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--fg); color: var(--bg); border-radius: 999px; padding: 8px 12px; white-space: nowrap; }
+.cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.tag { position: absolute; top: 12px; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); pointer-events: none; }
+.tag.l { left: 12px; } .tag.r { right: 12px; color: var(--accent); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.chip { font: inherit; letter-spacing: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.reno h3 { margin: 0 0 12px; font-size: clamp(28px, 3.4vw, 52px); font-weight: 500; text-transform: uppercase; line-height: 1; letter-spacing: -0.04em; }
+.reno p { margin: 0 0 12px; color: var(--muted); max-width: 46ch; line-height: 1.35; letter-spacing: -0.02em; }
+.thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+.thumbs button { padding: 0; border: 1px solid var(--line); background: none; border-radius: 8px; overflow: hidden; cursor: pointer; aspect-ratio: 9 / 16; }
+.thumbs button[aria-pressed="true"] { border-color: var(--accent); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Process */
+.rows { display: grid; }
+.row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); }
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row .k { color: var(--accent); font-variant-numeric: tabular-nums; }
+.row h3 { margin: 0 0 6px; font-size: inherit; font-weight: 500; }
+.row p { margin: 0; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; max-width: 66ch; }
+
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.9); padding: 24px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 86vh; object-fit: contain; }
+.lb-close { position: absolute; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.marquee { display: block; overflow: hidden; padding-block: clamp(40px, 7vw, 96px); margin-top: 40px; }
+.marquee-track { display: flex; width: max-content; animation: slide 22s linear infinite; }
+.marquee span { font-size: var(--fs-big); line-height: 1; text-transform: uppercase; white-space: nowrap; padding-inline: .3em; transition: color .3s; }
+.marquee span::after { content: "•"; padding-left: .6em; }
+.marquee:hover span { color: var(--accent); }
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 0 24px; }
+.footer .copy { color: var(--accent); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (max-width: 760px) { .two, .reno { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: 80px minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="header wrap">
+  <a class="logo" href="home.html">Aleh Tsiusiankou</a>
+  <a class="btn" href="home.html#contact">Contact me</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><i>→</i><a href="home.html#works">Works</a><i>→</i><span>Pebble Cove</span></nav>
+    <div class="hero-meta"><b>Match-3 + renovation</b><span>AI art pack</span><span>Figma Weave · Flux 3 · Nano Banana</span></div>
+    <h1>Pebble Cove</h1>
+    <p>A self-initiated art pack for a match-3 game with a renovation meta. Treasure hunter Tessa and her pufferfish sidekick Bulk restore a lighthouse cottage on a sunny cove. One style anchor and one Weave workflow keep every asset in the same glossy, chunky, toy-like 3D cartoon look. All characters and designs are original.</p>
+  </section>
+
+  <section class="wrap" aria-label="Key art">
+    <figure class="frame" style="margin:0"><img class="zoom" src="pebble-cove/key-art.webp" alt="Key art: Tessa pointing at the lighthouse cottage, with Bulk the pufferfish in a brass diving helmet" width="1800" height="1016"></figure>
+  </section>
+
+  <section class="block wrap" id="characters">
+    <div class="block-head"><h2>Characters</h2><span>01</span></div>
+    <p class="note">Tessa is the heroine and Bulk is the sidekick. Each has a pose sheet or expression sheet generated from the key art, so faces, outfit and proportions stay locked across every pose.</p>
+    <div class="stack">
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="pebble-cove/tessa-poses.webp" alt="Tessa pose sheet: pointing, cheering, running" width="1800" height="1011" loading="lazy"></div><figcaption class="cap"><span>Tessa · poses</span><span>Character sheet</span></figcaption></figure>
+      <div class="two">
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="pebble-cove/tessa-emotions.webp" alt="Tessa expression sheet with six emotions" width="1800" height="1208" loading="lazy"></div><figcaption class="cap"><span>Tessa · emotions</span><span>6 expressions</span></figcaption></figure>
+        <figure style="margin:0"><div class="frame"><img class="zoom" src="pebble-cove/bulk-emotions.webp" alt="Bulk the pufferfish: happy, grumpy, surprised" width="1800" height="1011" loading="lazy"></div><figcaption class="cap"><span>Bulk · emotions</span><span>3 expressions</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="objects">
+    <div class="block-head"><h2>Game objects</h2><span>02</span></div>
+    <p class="note">Six match-3 tiles, three boosters and three board obstacles. Each sheet is generated in one pass for a consistent light direction, then cut out on a transparent background.</p>
+    <div class="stack">
+      <figure style="margin:0"><div class="frame cut"><img class="zoom" src="pebble-cove/tiles.webp" alt="Six match-3 tiles: heart gem, crown, anchor, octopus, turtle, starfish" width="1800" height="1134" loading="lazy"></div><figcaption class="cap"><span>Match-3 tiles</span><span>6 pieces</span></figcaption></figure>
+      <figure style="margin:0"><div class="frame cut"><img class="zoom" src="pebble-cove/boosters.webp" alt="Three boosters: buoy rocket, powder keg, pearl shell" width="1800" height="604" loading="lazy"></div><figcaption class="cap"><span>Boosters</span><span>Rocket · Keg · Pearl</span></figcaption></figure>
+      <figure style="margin:0"><div class="frame cut"><img class="zoom" src="pebble-cove/obstacles.webp" alt="Three obstacles: rope crate, sack, mossy stone" width="1800" height="505" loading="lazy"></div><figcaption class="cap"><span>Obstacles</span><span>Crate · Sack · Stone</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block wrap" id="backgrounds">
+    <div class="block-head"><h2>Level backgrounds</h2><span>03</span></div>
+    <p class="note">A portrait level background for the board screen. The evening version is a relight of the day scene, so the layout stays identical and only the mood changes.</p>
+    <div class="two">
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="pebble-cove/bg-day.webp" alt="Level background, day" width="1100" height="1959" loading="lazy"></div><figcaption class="cap"><span>Day</span><span>Original</span></figcaption></figure>
+      <figure style="margin:0"><div class="frame"><img class="zoom" src="pebble-cove/bg-evening.webp" alt="Level background, evening" width="1100" height="1971" loading="lazy"></div><figcaption class="cap"><span>Evening</span><span>Reskin</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block wrap" id="renovation">
+    <div class="block-head"><h2>Renovation</h2><span>04</span></div>
+    <p class="note">The meta layer: one run-down room and three finished looks. Drag the slider to compare before and after, and switch the style with the buttons.</p>
+    <div class="reno">
+      <div class="cmp" id="cmp" style="--pos:50%">
+        <img id="cmpBefore" src="pebble-cove/reno-before.webp" alt="Room before renovation" width="1100" height="1959">
+        <img id="cmpAfter" class="after" src="pebble-cove/reno-a.webp" alt="Room after renovation" width="1100" height="1959">
+        <span class="tag l">Before</span><span class="tag r">After</span>
+        <div class="bar"></div>
+        <input id="rng" type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+      </div>
+      <div>
+        <div class="chips" id="variants" role="group" aria-label="Renovation style"></div>
+        <h3 id="vTitle"></h3>
+        <p id="vText"></p>
+        <div class="thumbs" id="thumbs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" id="process">
+    <div class="block-head"><h2>Process</h2><span>05</span></div>
+    <div class="rows">
+      <div class="row"><div class="k">Style lock</div><div><h3>One anchor for everything</h3><p>A shared style prompt and a negative prompt feed every generation, so a single edit updates the whole pack. The key art is the visual anchor that every sheet references.</p></div></div>
+      <div class="row"><div class="k">Workflow</div><div><h3>Figma Weave, grouped by asset type</h3><p>Characters, tiles, boosters, obstacles, UI, backgrounds and renovation each have their own group of prompt, model and cutout nodes. Flux 3 builds the base images and Nano Banana handles edits such as emotions, relighting and the renovation variants.</p></div></div>
+      <div class="row"><div class="k">Cleanup</div><div><h3>Artifact removal and upscale</h3><p>The key art went through a targeted Nano Banana cleanup of cropped edges and hands, then a Topaz upscale. Tiles, boosters and obstacles were cut out with background removal and finished by hand.</p></div></div>
+      <div class="row"><div class="k">Delivery</div><div><h3>Ready for a game team</h3><p>Transparent PNG cutouts, consistent scale and lighting, and a before and after set that can drop straight into a renovation flow.</p></div></div>
+    </div>
+  </section>
+
+  <a class="marquee" href="home.html" aria-label="Back to portfolio"><div class="marquee-track" id="mq"></div></a>
+</main>
+
+<footer class="footer wrap">
+  <div class="copy">© Aleh Tsiusiankou '26</div>
+  <a href="home.html">Back to portfolio</a>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="btn lb-close" id="lbc" type="button">Close</button>
+  <img id="lbi" alt="">
+</div>
+
+<script>
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+document.getElementById("mq").innerHTML = Array.from({ length: 8 }, () => "<span>Back to portfolio</span>").join("");
+
+/* Lightbox */
+const lb = document.getElementById("lb"), lbi = document.getElementById("lbi");
+document.addEventListener("click", e => {
+  const img = e.target.closest("img.zoom");
+  if (!img) return;
+  lbi.src = img.src; lbi.alt = img.alt; lb.classList.add("open"); document.getElementById("lbc").focus();
+});
+const closeLb = () => lb.classList.remove("open");
+document.getElementById("lbc").addEventListener("click", closeLb);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+
+/* Renovation compare */
+const VARIANTS = [
+  { id: "a", name: "A · Coastal Cottage", src: "pebble-cove/reno-a.webp", text: "Warm natural wood, white walls, a lemon bowl on the table and potted flowers. Calm, bright and lived-in." },
+  { id: "b", name: "B · Sunny Retro", src: "pebble-cove/reno-b.webp", text: "A bold red and cream checkerboard floor, yellow walls, a striped awning and a sunflower. Playful and high-contrast." },
+  { id: "c", name: "C · Cozy Evening", src: "pebble-cove/reno-c.webp", text: "Sunset light, string lanterns, a knitted rug, a sofa and a fire bowl. The warmest, most atmospheric option." }
+];
+const after = document.getElementById("cmpAfter"), cmp = document.getElementById("cmp"), rng = document.getElementById("rng");
+const chips = document.getElementById("variants"), thumbs = document.getElementById("thumbs");
+function showVariant(i) {
+  const v = VARIANTS[i];
+  after.src = v.src; after.alt = "Room after renovation, " + v.name;
+  document.getElementById("vTitle").textContent = v.name;
+  document.getElementById("vText").textContent = v.text;
+  chips.querySelectorAll(".chip").forEach((c, k) => c.setAttribute("aria-pressed", k === i));
+  thumbs.querySelectorAll("button").forEach((c, k) => c.setAttribute("aria-pressed", k - 1 === i));
+}
+chips.innerHTML = VARIANTS.map((v, i) => `<button class="chip" type="button" data-i="${i}" aria-pressed="false">${esc(v.name)}</button>`).join("");
+thumbs.innerHTML = [{ name: "Before", src: "pebble-cove/reno-before.webp" }, ...VARIANTS].map((v, i) =>
+  `<button type="button" data-i="${i - 1}" aria-label="${esc(v.name)}" aria-pressed="false"><img src="${esc(v.src)}" alt="" loading="lazy"></button>`).join("");
+chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) showVariant(+b.dataset.i); });
+thumbs.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const i = +b.dataset.i;
+  if (i < 0) { rng.value = 100; cmp.style.setProperty("--pos", "100%"); } else { showVariant(i); }
+});
+rng.addEventListener("input", () => cmp.style.setProperty("--pos", rng.value + "%"));
+showVariant(0);
+</script>
+</body>
+</html>

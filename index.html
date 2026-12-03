@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aleh Tsiusiankou</title>
+<meta name="description" content="Aleh Tsiusiankou, Senior Product Graphic Designer. AI creative production for iGaming and gaming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: black stage, two-column works grid, oversized uppercase marquees as section dividers. Single dark look by design. */
+:root {
+  --bg: #000000;
+  --surface: #111110;
+  --surface-2: #1b1a18;
+  --fg: #fffbec;
+  --muted: #8f8b80;
+  --accent: #ff5f15;
+  --line: #2a2926;
+  --font: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --fs-small: 14px;
+  --fs-big: clamp(36px, 4.6vw, 68px);
+  --gutter-x: 20px;
+  --radius: 10px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap {
+  padding-left: max(var(--gutter-x), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter-x), env(safe-area-inset-right, 0px));
+}
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  display: grid; grid-template-columns: 1fr minmax(0, 360px) 1fr; align-items: center; gap: 16px;
+  padding-block: 18px;
+  background: linear-gradient(var(--bg) 60%, transparent);
+}
+.logo { color: var(--accent); justify-self: start; white-space: nowrap; }
+.ticker {
+  overflow: hidden; min-width: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+.ticker-track { display: flex; width: max-content; animation: slide 26s linear infinite; }
+.ticker-track span { white-space: nowrap; padding-inline: 10px; }
+.ticker-track span::after { content: "•"; padding-left: 20px; color: var(--muted); }
+.btn {
+  justify-self: end; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 8px;
+  padding: 9px 16px; transition: background .25s, color .25s;
+}
+.btn:hover { background: var(--accent); color: var(--bg); }
+
+/* Works grid */
+.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; padding-block: 12px 40px; }
+.work { display: flex; flex-direction: column; gap: 12px; }
+.work-media {
+  position: relative; overflow: hidden; border-radius: var(--radius);
+  aspect-ratio: 4 / 3; max-width: 100%; background: var(--surface);
+}
+.work-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.work:hover .work-media img { transform: scale(1.04); }
+.placeholder {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center; gap: 6px;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 22px, rgba(255,251,236,.025) 22px 23px),
+    radial-gradient(120% 90% at 30% 20%, var(--surface-2), var(--surface));
+  color: var(--muted);
+}
+.placeholder b { display: block; font-size: clamp(48px, 7vw, 110px); font-weight: 500; letter-spacing: -0.06em; color: #26251f; line-height: 1; margin-bottom: 10px; }
+.placeholder small { font-size: 12px; letter-spacing: 0; text-transform: uppercase; }
+.work-hover {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  background: rgba(0,0,0,.35); opacity: 0; transition: opacity .35s;
+  pointer-events: none;
+}
+.work:hover .work-hover, .work:focus-visible .work-hover { opacity: 1; }
+.work-hover .run { display: flex; width: max-content; animation: slide 9s linear infinite; }
+.work-hover .run span {
+  font-size: var(--fs-big); text-transform: uppercase; white-space: nowrap; letter-spacing: -0.04em; line-height: 1; padding-inline: .25em;
+}
+.work-hover .run span::after { content: "•"; padding-left: .5em; }
+.work-meta { display: flex; justify-content: space-between; gap: 12px; }
+.work-meta .cat { color: var(--accent); text-align: right; }
+
+/* Big marquee links */
+.marquee { display: block; overflow: hidden; padding-block: clamp(40px, 7vw, 96px); }
+.marquee-track { display: flex; width: max-content; animation: slide 22s linear infinite; }
+.marquee span {
+  font-size: var(--fs-big); line-height: 1; text-transform: uppercase; white-space: nowrap;
+  letter-spacing: -0.04em; padding-inline: .3em; transition: color .3s;
+}
+.marquee span::after { content: "•"; padding-left: .6em; }
+.marquee:hover span { color: var(--accent); }
+.marquee:hover .marquee-track { animation-duration: 40s; }
+
+/* Services + about */
+.about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.services { list-style: none; margin: 0; padding: 0; }
+.services li { font-size: var(--fs-big); line-height: 1.04; text-transform: uppercase; letter-spacing: -0.04em; }
+.services li:last-child { color: var(--muted); }
+.about-left { display: flex; flex-direction: column; justify-content: space-between; gap: 56px; min-height: 100%; }
+.profile { max-width: 46ch; line-height: 1.35; letter-spacing: -0.02em; }
+.profile em { font-style: normal; color: var(--accent); }
+.portrait { border-radius: var(--radius); overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+.portrait-media { position: relative; }
+.portrait-img { display: block; width: 100%; height: auto; }
+.portrait-band {
+  background: var(--accent); color: var(--bg);
+  display: flex; justify-content: space-between; gap: 12px; padding: 18px 16px 44px;
+}
+
+/* CV rows */
+.cv { display: grid; gap: 64px; padding-top: clamp(64px, 9vw, 120px); }
+.cv-block { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.label { color: var(--accent); }
+.rows { display: grid; }
+.row {
+  display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px;
+  padding-block: 14px; border-top: 1px solid var(--line);
+}
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row .k { color: var(--muted); font-variant-numeric: tabular-nums; }
+.row h3 { margin: 0 0 6px; font-size: inherit; font-weight: 500; }
+.row h3 .at { color: var(--muted); }
+.row p { margin: 0; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; max-width: 62ch; }
+
+.row ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.35; letter-spacing: -0.02em; max-width: 62ch; display: grid; gap: 4px; }
+.row li::marker { color: var(--accent); }
+.row b { color: var(--fg); font-weight: 500; }
+
+/* Footer */
+.footer {
+  display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 16px;
+  padding-block: 0 24px;
+}
+.footer .copy { color: var(--accent); }
+.footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer nav a { position: relative; }
+.footer nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.footer nav a:hover::after { transform: scaleX(1); }
+.contact-line { padding-block: 0 48px; display: flex; flex-wrap: wrap; gap: 8px 32px; color: var(--muted); }
+.contact-line span { color: var(--fg); user-select: all; }
+
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes rise { from { transform: translateY(24px); opacity: .001; } to { transform: none; opacity: 1; } }
+.works .work { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.works .work:nth-child(2) { animation-delay: .08s; }
+.works .work:nth-child(3) { animation-delay: .16s; }
+.works .work:nth-child(4) { animation-delay: .24s; }
+
+@media (max-width: 760px) {
+  .header { grid-template-columns: 1fr auto; }
+  .ticker { display: none; }
+  .works, .about, .cv-block { grid-template-columns: minmax(0, 1fr); }
+  .about-left { gap: 32px; }
+  .row { grid-template-columns: 80px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+<meta name="claude:viewport-fit-sides" content="cover">
+<header class="header wrap">
+  <a class="logo" href="#top" id="top">Aleh Tsiusiankou</a>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+  <a class="btn" href="#contact">Contact me</a>
+</header>
+
+<main>
+  <section class="works wrap" id="works" aria-label="Selected works"></section>
+
+  <a class="marquee" href="#works" aria-label="All works" id="all-works">
+    <div class="marquee-track" data-text="All works"></div>
+  </a>
+
+  <section class="about wrap" id="about">
+    <div class="about-left">
+      <ul class="services">
+        <li>Key visuals</li>
+        <li>Slot icons &amp; promo</li>
+        <li>CRM creatives</li>
+        <li>AI production</li>
+        <li>Figma plugins</li>
+        <li>3D &amp; 2D art</li>
+      </ul>
+      <p class="profile">
+        I'm a Senior Product Graphic Designer with <em>6 years</em> in commercial design for iGaming and gaming.
+        I turn marketing and product needs into visuals that ship fast and look premium, using AI pipelines and custom Figma plugins.
+        Based in Poland, working remotely with BrainRocket, Cyprus.
+      </p>
+    </div>
+    <figure class="portrait" style="margin:0">
+      <div class="portrait-media">
+        <img class="portrait-img" src="assets/portrait.webp" alt="Portrait of Aleh Tsiusiankou" width="1000" height="991" loading="lazy">
+      </div>
+      <figcaption class="portrait-band"><span>Senior Product Graphic Designer</span><span>150–200 assets / month</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="cv wrap" aria-label="Experience and tools">
+    <div class="cv-block">
+      <div class="label">Experience</div>
+      <div class="rows">
+        <article class="row"><div class="k">2025 — now</div><div>
+          <h3>Senior Product Graphic Designer <span class="at">· BrainRocket, Cyprus (remote)</span></h3>
+          <p>Lead visual design for iGaming product and marketing in a team of 5.</p>
+          <ul><li>AI production workflow (ChatGPT, Midjourney, Nano Banana, Seedream, Krea, Kling, Wan), dozens of times faster than a traditional process.</li><li>150–200 assets per month: key visuals, banners, promo, product graphics, social, CRM creatives (email, push, in-app), slot icons and promo.</li><li>Internal Figma plugins with Claude: banner compression and export, icon resize to frames.</li></ul>
+        </div></article>
+        <article class="row"><div class="k">2024 — 2025</div><div>
+          <h3>Support Graphic Designer <span class="at">· BrainRocket</span></h3>
+          <p>Slot game icons and promo banners at high volume; early AI adopter. Promoted to Senior within a year.</p>
+          
+        </div></article>
+        <article class="row"><div class="k">2023 — 2024</div><div>
+          <h3>Graphic Designer <span class="at">· 888STARZ Partners, Warsaw</span></h3>
+          <p>Brand consistency across ads, mailings, infographics, video and social; worked with UX/UI, front-end and marketing.</p>
+          
+        </div></article>
+        <article class="row"><div class="k">2021 — 2023</div><div>
+          <h3>Graphic / Marketing Product Designer <span class="at">· N1 Partners Group, Warsaw</span></h3>
+          <p>Product features end to end: workshops, interviews, flows, wireframes, prototypes. Banners, advertising, press releases, social graphics, GIF and MP4 animation.</p>
+        </div></article>
+        <article class="row"><div class="k">2018 — 2021</div><div>
+          <h3>3D / 2D Artist <span class="at">· Upwork, freelance</span></h3>
+          <p>High- and low-poly 3D characters, cloth, texturing, renders. Line art for music covers, stickers and prints. 2D animation.</p>
+        </div></article>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <div class="label">Tools</div>
+      <div class="rows">
+        <div class="row"><div class="k">AI</div><p>Midjourney, Claude, Stable Diffusion, Nano Banana, ChatGPT Image, Seedream, Krea, Qwen, Kling, Wan</p></div>
+        <div class="row"><div class="k">Design</div><p>Photoshop, Illustrator, Figma, After Effects, Premiere Pro</p></div>
+        <div class="row"><div class="k">3D</div><p>Blender, Cinema 4D</p></div>
+        <div class="row"><div class="k">Automation</div><p>Figma plugins built with Claude, prompt engineering</p></div>
+      </div>
+    </div>
+
+    <div class="cv-block">
+      <div class="label">More</div>
+      <div class="rows">
+        <div class="row"><div class="k">Languages</div><p>Polish C1 (near-native) · English B2 · Russian native</p></div>
+        <div class="row"><div class="k">Education</div><p>BSUIR · College of Business and Law, Technical Programmer · Domestika: 2D/3D animation, digital painting</p></div>
+      </div>
+    </div>
+  </section>
+
+  <a class="marquee" href="https://www.linkedin.com/in/vectores" target="_blank" rel="noopener" id="contact" aria-label="Let's work together">
+    <div class="marquee-track" data-text="Let's work together"></div>
+  </a>
+
+  <div class="contact-line wrap">
+    <div>Email <span>tysenkov.oleg@gmail.com</span></div>
+    <div>LinkedIn <span>linkedin.com/in/vectores</span></div>
+  </div>
+</main>
+
+<footer class="footer wrap">
+  <div class="copy">© Aleh Tsiusiankou '26</div>
+  <nav aria-label="Links">
+    <a href="https://www.linkedin.com/in/vectores" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:tysenkov.oleg@gmail.com">Email</a>
+  </nav>
+</footer>
+
+<script>
+/* ---------- WORKS ----------
+   Fill these from Figma. For each work set: title, category, image (path or URL), link (optional).
+   Leave image empty to show the placeholder tile. */
+const WORKS = [
+  { title: "Icons for game hall", category: "Icons", image: "icons/cover.webp", link: "icons.html", self: true },
+  { title: "Promo banners", category: "Christmas, Summer promo", image: "banners/christmas-01.webp", link: "promo.html", self: true },
+  { title: "Challenges", category: "Crowns, Sports", image: "challenges/cover.webp", link: "challenges.html", self: true },
+  { title: "Email newsletter", category: "Product design", image: "email-newsletter/01.webp", link: "email.html", self: true },
+  { title: "Social media banners", category: "Marketing design", image: "social-banners/03.webp", link: "social.html", self: true },
+  { title: "Pebble Cove", category: "Match-3 art pack, AI", image: "pebble-cove/key-art.webp", link: "pebble-cove.html", self: true },
+  { title: "Work 04", category: "CRM Creatives",    image: "", link: "" },
+  { title: "Work 05", category: "Product Graphics", image: "", link: "" },
+  ];
+
+const TICKER = ["Senior Product Graphic Designer", "AI creative production", "iGaming & Gaming", "Key visuals", "Slot icons", "CRM creatives", "3D"];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const repeat = (html, n) => Array.from({ length: n }, () => html).join("");
+
+document.getElementById("ticker").innerHTML = repeat(TICKER.map(t => `<span>${esc(t)}</span>`).join(""), 2);
+
+document.querySelectorAll(".marquee-track").forEach(el => {
+  el.innerHTML = repeat(`<span>${esc(el.dataset.text)}</span>`, 8);
+});
+
+document.getElementById("works").innerHTML = WORKS.map((w, i) => {
+  const tag = w.link ? "a" : "div";
+  const attrs = w.link ? `href="${esc(w.link)}"${w.self ? "" : ' target="_blank" rel="noopener"'}` : `tabindex="0"`;
+  const media = w.image
+    ? `<img src="${esc(w.image)}" alt="${esc(w.title)}" loading="lazy">`
+    : `<div class="placeholder"><div><b>${String(i + 1).padStart(2, "0")}</b><small>Image from Figma</small></div></div>`;
+  return `<${tag} class="work" ${attrs}>
+    <div class="work-media">${media}
+      <div class="work-hover" aria-hidden="true"><div class="run">${repeat(`<span>${esc(w.title)}</span>`, 6)}</div></div>
+    </div>
+    <div class="work-meta"><span>${esc(w.title)}</span><span class="cat">${esc(w.category)}</span></div>
+  </${tag}>`;
+}).join("");
+</script>
+
+</body></html>

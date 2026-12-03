@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Game Hall Icons · Aleh Tsiusiankou</title>
+<meta name="description" content="Icon set for an iGaming game hall: categories, jackpots, seasonal promos, bonuses, help center and menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #000; --tile: #1e1e1e; --fg: #fffbec; --muted: #8f8b80; --accent: #ff5f15; --line: #2a2926;
+  --font: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --fs-big: clamp(40px, 6vw, 96px);
+  --radius: 10px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+
+.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; background: linear-gradient(var(--bg) 60%, transparent); }
+.logo { color: var(--accent); }
+.btn { color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 16px; transition: background .25s, color .25s; }
+.btn:hover { background: var(--accent); color: var(--bg); }
+
+.hero { padding-block: clamp(32px, 6vw, 88px) 24px; display: grid; gap: 20px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 18px; }
+.crumbs a { transition: color .2s; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs i { font-style: normal; color: var(--accent); }
+.hero h1 { margin: 0; font-size: var(--fs-big); font-weight: 500; line-height: .98; text-transform: uppercase; letter-spacing: -0.045em; max-width: 14ch; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 32px; color: var(--muted); }
+.hero-meta b { color: var(--accent); font-weight: 500; }
+.hero p { margin: 0; max-width: 52ch; line-height: 1.35; letter-spacing: -0.02em; color: var(--muted); }
+
+.tools { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 56px); z-index: 15; display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; padding-block: 10px; background: linear-gradient(var(--bg) 70%, transparent); }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 320px; min-width: 0; }
+.chip { font: inherit; letter-spacing: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.search { font: inherit; letter-spacing: inherit; color: var(--fg); background: var(--tile); border: 1px solid var(--line); border-radius: 8px; padding: 9px 14px; width: 200px; max-width: 100%; }
+.search::placeholder { color: var(--muted); }
+
+section.group { padding-top: clamp(40px, 6vw, 80px); }
+.group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+.group-head h2 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 500; text-transform: uppercase; letter-spacing: -0.04em; }
+.group-head span { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 16px; }
+.icon { display: flex; flex-direction: column; gap: 10px; background: none; border: 0; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; min-width: 0; }
+.icon .tile { position: relative; aspect-ratio: 1 / 1; border-radius: var(--radius); overflow: hidden; background: var(--tile); display: block; }
+.icon img { width: 100%; height: 100%; object-fit: contain; padding: 6%; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.icon:hover img { transform: scale(1.08); }
+.icon .ph { position: absolute; inset: 0; display: none; place-items: center; background: repeating-linear-gradient(135deg, transparent 0 18px, rgba(255,251,236,.03) 18px 19px), var(--tile); color: #3a3934; font-size: 11px; text-transform: uppercase; letter-spacing: .02em; text-align: center; padding: 8px; }
+.icon.missing .ph { display: grid; }
+.icon.missing img { display: none; }
+.icon .name { display: flex; justify-content: space-between; gap: 8px; }
+.empty { color: var(--muted); padding-block: 48px; }
+
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.88); padding: 24px; }
+.lightbox.open { display: flex; }
+.lb-card { display: grid; gap: 16px; justify-items: center; max-width: min(560px, 100%); }
+.lb-card img { width: min(520px, 80vw, 70vh); aspect-ratio: 1; object-fit: contain; border-radius: 16px; background: var(--tile); }
+.lb-card .cap { display: flex; gap: 24px; align-items: baseline; font-size: 18px; }
+.lb-card .cap span { color: var(--accent); font-size: 14px; }
+.lb-close { position: absolute; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
+button.btn { font: inherit; letter-spacing: inherit; background: transparent; cursor: pointer; }
+
+.marquee { display: block; overflow: hidden; padding-block: clamp(40px, 7vw, 96px); margin-top: 40px; }
+.marquee-track { display: flex; width: max-content; animation: slide 22s linear infinite; }
+.marquee span { font-size: var(--fs-big); line-height: 1; text-transform: uppercase; white-space: nowrap; padding-inline: .3em; transition: color .3s; }
+.marquee span::after { content: "•"; padding-left: .6em; }
+.marquee:hover span { color: var(--accent); }
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 0 24px; }
+.footer .copy { color: var(--accent); }
+@keyframes slide { to { transform: translateX(-50%); } }
+@media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .search { width: 100%; } .tools { position: static; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="header wrap">
+  <a class="logo" href="home.html">Aleh Tsiusiankou</a>
+  <a class="btn" href="home.html#contact">Contact me</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><i>→</i><a href="home.html#works">Works</a><i>→</i><span>Icons for game hall</span></nav>
+    <div class="hero-meta"><b>Game hall</b><span>iGaming</span><span id="total">77 icons</span></div>
+    <h1>Icons for game hall</h1>
+    <p>A glossy 3D icon family for a casino lobby: game categories, live casino, jackpots, seasonal promotions, bonuses, help center and the main menu. Every icon is drawn on a 996&nbsp;px grid and designed to read at 40&nbsp;px.</p>
+  </section>
+
+  <div class="tools wrap">
+    <div class="chips" id="chips" role="group" aria-label="Filter by group"></div>
+    <input class="search" id="q" type="search" placeholder="Search icons" aria-label="Search icons">
+  </div>
+
+  <div id="groups" class="wrap"></div>
+
+  <a class="marquee" href="home.html" aria-label="Back to portfolio">
+    <div class="marquee-track" id="mq"></div>
+  </a>
+</main>
+
+<footer class="footer wrap">
+  <div class="copy">© Aleh Tsiusiankou '26</div>
+  <a href="home.html">Back to portfolio</a>
+</footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Icon preview">
+  <button class="btn lb-close" id="lbc" type="button">Close</button>
+  <div class="lb-card"><img id="lbi" alt=""><div class="cap"><strong id="lbn"></strong><span id="lbg"></span></div></div>
+</div>
+
+<script>
+/* Icons live in icons/<slug>.webp (slug = name in lowercase, non-letters to "-").
+   Missing files show a placeholder tile. Add a file and it appears; no code change needed. */
+const GROUPS = [
+  ["Casino categories", ["Providers","Top","New","Popular","Exclusive","Bonus Buy","Live Games","Jackpots","Instant Games","Slots","Table Games","Megaways","All Games"]],
+  ["Live casino", ["Top Live Casino","Roulette","All Around The World","Game Shows","Baccarat & Dice","Poker","BlackJack","Gold Saloon","All Live Casino"]],
+  ["Jackpots", ["Hot Jackpots","New Jackpots","Daily Jackpots","DreamDrop","All Jackpots","Jackpot Lucky","Jackpot Play","Spinrally","Wheel of fortune","Drops&Wins","Horse racing","Wonderpot"]],
+  ["Seasonal & misc", ["Easter","World Cup 2026","Summer Promo","Oktoberfest","Halloween","Winter Race (Christmas)","St. Valentine's","St. Patrick's Day","Thanksgiving","Search"]],
+  ["Welcome bonus", ["Casino","Sport","Promocode","No Bonus","Crypto sport","Crypto casino","Bonus Games"]],
+  ["Help center", ["General","My account","Technical","Bonuses & Promotions","Deposits","Withdrawals","Sportsbook","Help Center"]],
+  ["Shop tabs", ["All","Top Sellers","Bonus Money","Free Spins","Free Bets"]],
+  ["Burger menu", ["Home","Wheel of fortune","Cups","Challenges","Collections","Tournaments","VIP","Live Casino","Live Betting","Virtual sports","Languages"]],
+  ["Additional", ["Email","Phone"]]
+];
+const slug = (s, g) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + (g === "Burger menu" && s === "Wheel of fortune" ? "-1" : "");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const root = document.getElementById("groups"), chips = document.getElementById("chips"), q = document.getElementById("q");
+let active = "All";
+
+document.getElementById("total").textContent = GROUPS.reduce((n, g) => n + g[1].length, 0) + " icons";
+document.getElementById("mq").innerHTML = Array.from({ length: 8 }, () => "<span>Back to portfolio</span>").join("");
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  let html = "", shown = 0;
+  GROUPS.forEach(([title, names]) => {
+    if (active !== "All" && active !== title) return;
+    const list = names.filter(n => !term || n.toLowerCase().includes(term));
+    if (!list.length) return;
+    shown += list.length;
+    html += `<section class="group"><div class="group-head"><h2>${esc(title)}</h2><span>${String(list.length).padStart(2, "0")}</span></div><div class="grid">` +
+      list.map(n => `<button class="icon" type="button" data-name="${esc(n)}" data-group="${esc(title)}" data-src="icons/${slug(n, title)}.webp">
+        <span class="tile"><img src="icons/${slug(n, title)}.webp" alt="${esc(n)}" loading="lazy"><span class="ph">${esc(n)}</span></span>
+        <span class="name"><span>${esc(n)}</span></span></button>`).join("") + `</div></section>`;
+  });
+  root.innerHTML = html || `<p class="empty">No icons match “${esc(q.value)}”.</p>`;
+  root.querySelectorAll(".icon img").forEach(img => img.addEventListener("error", () => img.closest(".icon").classList.add("missing")));
+}
+
+chips.innerHTML = ["All", ...GROUPS.map(g => g[0])].map(t => `<button class="chip" type="button" aria-pressed="${t === active}" data-g="${esc(t)}">${esc(t)}</button>`).join("");
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  active = b.dataset.g;
+  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+q.addEventListener("input", render);
+
+const lb = document.getElementById("lb");
+root.addEventListener("click", e => {
+  const b = e.target.closest(".icon"); if (!b || b.classList.contains("missing")) return;
+  document.getElementById("lbi").src = b.dataset.src;
+  document.getElementById("lbi").alt = b.dataset.name;
+  document.getElementById("lbn").textContent = b.dataset.name;
+  document.getElementById("lbg").textContent = b.dataset.group;
+  lb.classList.add("open"); document.getElementById("lbc").focus();
+});
+const closeLb = () => lb.classList.remove("open");
+document.getElementById("lbc").addEventListener("click", closeLb);
+lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+render();
+</script>
+</body>
+</html>
