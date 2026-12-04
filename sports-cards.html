@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sports cards, AI pipeline · Aleh Tsiusiankou</title>
+<meta name="description" content="Case study: seven sports character cards made with a node pipeline in ElevenLabs Flows, Nano Banana 2.1 and Figma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #000; --surface: #111110; --tile: #1b1a18; --fg: #fffbec; --muted: #8f8b80; --accent: #ff5f15; --line: #2a2926;
+  --purple: #7b3fd0; --gold: #f2c230;
+  --font: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --fs-big: clamp(40px, 6vw, 96px);
+  --radius: 10px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 14px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.2; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+
+.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 18px; background: linear-gradient(var(--bg) 60%, transparent); }
+.logo { color: var(--accent); }
+.btn { color: var(--accent); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 16px; transition: background .25s, color .25s; }
+.btn:hover { background: var(--accent); color: var(--bg); }
+
+.hero { padding-block: clamp(32px, 6vw, 88px) 24px; display: grid; gap: 20px; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 18px; }
+.crumbs a:hover { color: var(--accent); }
+.crumbs i { font-style: normal; color: var(--accent); }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 32px; color: var(--muted); }
+.hero-meta b { color: var(--accent); font-weight: 500; }
+.hero h1 { margin: 0; font-size: var(--fs-big); font-weight: 500; line-height: .98; text-transform: uppercase; letter-spacing: -0.045em; max-width: 14ch; }
+.hero p { margin: 0; max-width: 56ch; line-height: 1.35; letter-spacing: -0.02em; color: var(--muted); }
+
+.hero-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px 10px; padding-block: 24px 8px; }
+.hero-strip img { width: 100%; height: auto; display: block; }
+.hero-strip img:nth-child(even) { margin-top: 18px; }
+
+section.block { padding-top: clamp(56px, 8vw, 110px); }
+.block-head { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 24px; align-items: baseline; }
+.block-head .n { color: var(--accent); font-variant-numeric: tabular-nums; }
+.block-head h2 { margin: 0; font-size: clamp(24px, 3vw, 40px); font-weight: 500; text-transform: uppercase; letter-spacing: -0.04em; }
+.lead { max-width: 62ch; color: var(--muted); line-height: 1.4; letter-spacing: -0.02em; margin: 0 0 28px; }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.fact { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 6px; }
+.fact b { font-size: clamp(22px, 2.4vw, 34px); font-weight: 500; color: var(--fg); letter-spacing: -0.045em; }
+.fact span { color: var(--muted); letter-spacing: -0.02em; line-height: 1.3; }
+
+/* ---------- node board ---------- */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.chip { font: inherit; letter-spacing: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+.board { position: relative; border: 1px solid var(--line); border-radius: 14px; padding: clamp(40px, 4vw, 52px) clamp(16px, 2.4vw, 32px); overflow: hidden;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,251,236,.09) 1px, transparent 0) 0 0 / 22px 22px,
+    var(--surface); }
+.cols { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, .9fr); gap: clamp(20px, 4vw, 64px); align-items: center; }
+.col { display: grid; gap: 16px; align-content: center; }
+.col-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0; margin-bottom: -4px; }
+.edges { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.edges path { fill: none; stroke: var(--accent); stroke-width: 1.6; opacity: .85; }
+.edges path.dash { stroke-dasharray: 5 6; opacity: .5; }
+.edges path.flow { opacity: .9; stroke-width: 1.8; }
+.edges circle { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+@keyframes dash { to { stroke-dashoffset: -24; } }
+
+.node { background: var(--tile); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; position: relative; }
+.node .t { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.node .t b { font-weight: 500; }
+.node .t em { font-style: normal; color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 0; }
+.node p { margin: 0; color: var(--muted); letter-spacing: -0.02em; line-height: 1.35; font-size: 13px; }
+.node p.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; letter-spacing: -0.02em; line-height: 1.5; color: #c9c4b4; }
+.node.live { border-color: rgba(255,95,21,.55); }
+.node.dashed { border-style: dashed; background: transparent; }
+.node.gen { border-color: var(--accent); background: #1a120d; }
+.node.gen .params { display: flex; flex-wrap: wrap; gap: 6px; }
+.node.gen .params span { border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; font-size: 12px; color: var(--fg); }
+
+.ref-hidden { position: relative; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; display: grid; place-items: center; text-align: center;
+  background: repeating-linear-gradient(135deg, rgba(255,251,236,.04) 0 10px, transparent 10px 20px), #151413; border: 1px dashed #3a3934; color: var(--muted); }
+.ref-hidden svg { width: 28px; height: 28px; stroke: var(--muted); fill: none; stroke-width: 1.6; margin-bottom: 8px; }
+.ref-hidden small { display: block; font-size: 12px; letter-spacing: -0.02em; padding-inline: 12px; line-height: 1.3; }
+.ref-style img { width: 100%; border-radius: 8px; display: block; }
+
+.out { display: grid; gap: 12px; }
+.out img { width: 100%; height: auto; display: block; transition: opacity .25s; }
+.figma { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.figma i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+.note { margin-top: 16px; color: var(--muted); font-size: 13px; letter-spacing: -0.02em; display: flex; gap: 8px; align-items: baseline; }
+.note b { color: var(--accent); font-weight: 500; }
+
+/* ---------- iterations ---------- */
+.iters { display: grid; gap: 0; }
+.iter { display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-block: 18px; border-top: 1px solid var(--line); }
+.iter:last-child { border-bottom: 1px solid var(--line); }
+.iter .k { color: var(--accent); font-variant-numeric: tabular-nums; }
+.iter h3 { margin: 0 0 6px; font-weight: 500; font-size: 16px; }
+.iter p { margin: 0; color: var(--muted); line-height: 1.4; letter-spacing: -0.02em; max-width: 52ch; }
+.iter .fix h3 { color: var(--fg); }
+.iter .fix h3::before { content: "→ "; color: var(--accent); }
+
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.rule { background: var(--tile); border-radius: var(--radius); padding: 16px; display: grid; gap: 10px; }
+.rule h3 { margin: 0; font-weight: 500; color: var(--accent); font-size: 14px; }
+.rule .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.rule .tags span { border-radius: 999px; padding: 4px 10px; font-size: 12.5px; letter-spacing: -0.02em; }
+.rule.bad .tags span { border: 1px solid #5a2a22; color: #e8a395; text-decoration: line-through; text-decoration-color: rgba(232,163,149,.5); }
+.rule.good .tags span { border: 1px solid #2f4a2c; color: #b4dca9; }
+
+/* ---------- final grid ---------- */
+.final { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 20px; }
+.card { display: grid; gap: 10px; background: none; border: 0; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.card img { width: 100%; height: auto; display: block; border-radius: 10px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card:hover img { transform: translateY(-4px) scale(1.02); }
+.card .name { display: flex; justify-content: space-between; gap: 8px; }
+.card .name span { color: var(--accent); }
+
+.lightbox { position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.88); padding: 24px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; width: auto; height: auto; border-radius: 12px; }
+.lb-close { position: absolute; top: max(16px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); font: inherit; letter-spacing: inherit; background: transparent; cursor: pointer; }
+
+.marquee { display: block; overflow: hidden; padding-block: clamp(40px, 7vw, 96px); margin-top: 40px; }
+.marquee-track { display: flex; width: max-content; animation: slide 22s linear infinite; }
+.marquee span { font-size: var(--fs-big); line-height: 1; text-transform: uppercase; white-space: nowrap; padding-inline: .3em; transition: color .3s; }
+.marquee span::after { content: "•"; padding-left: .6em; }
+.marquee:hover span { color: var(--accent); }
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 0 24px; }
+.footer .copy { color: var(--accent); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+@media (max-width: 900px) {
+  .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .col.c-out, .col.c-gen { grid-column: span 1; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) { .edges { display: none; } }
+@media (max-width: 760px) {
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .col + .col::before { content: "↓"; color: var(--accent); font-size: 20px; display: block; margin-bottom: 4px; }
+  .ref-hidden { aspect-ratio: 3 / 2; }
+  .block-head { grid-template-columns: 56px minmax(0, 1fr); }
+  .iter { grid-template-columns: 56px minmax(0, 1fr); }
+  .iter .fix { grid-column: 2; }
+  .rules { grid-template-columns: minmax(0, 1fr); }
+  .hero-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-strip img:nth-child(n+9) { display: none; }
+  .out { max-width: 260px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+.flow { align-items: start; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
+.step { align-self: start; background: var(--tile); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; position: relative; }
+.step .no { color: var(--accent); font-size: 12px; }
+.step b { font-weight: 500; font-size: 16px; }
+.step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; letter-spacing: -0.02em; }
+.step .locked { aspect-ratio: 3/2; border-radius: 8px; border: 1px dashed #3a3934; display: grid; place-items: center; color: var(--muted); font-size: 12px; background: repeating-linear-gradient(135deg, rgba(255,251,236,.04) 0 10px, transparent 10px 20px); }
+.step img { width: 100%; border-radius: 8px; display: block; }
+.step + .step::before { content: "→"; position: absolute; left: -17px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 18px; background: var(--bg); line-height: 1; z-index: 2; }
+.fixes { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; max-width: 70ch; }
+.fixes li { padding-block: 14px; border-top: 1px solid var(--line); color: var(--muted); letter-spacing: -0.02em; line-height: 1.4; }
+.fixes li:last-child { border-bottom: 1px solid var(--line); }
+.fixes li b { color: var(--fg); font-weight: 500; }
+@media (max-width: 900px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .step + .step::before { display: none; } }
+@media (max-width: 520px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+
+.pipe { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.6fr); gap: 36px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 28px; background: radial-gradient(circle at 1px 1px, rgba(255,251,236,.08) 1px, transparent 0) 0 0 / 22px 22px, var(--surface); }
+.stack { display: grid; gap: 10px; }
+.pn { background: var(--tile); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; display: grid; gap: 4px; position: relative; }
+.pn b { font-weight: 500; display: flex; justify-content: space-between; gap: 8px; }
+.pn b em { font-style: normal; color: var(--accent); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0; }
+.pn span { color: var(--muted); font-size: 13px; letter-spacing: -0.02em; line-height: 1.35; }
+.pn.lock { border-style: dashed; background: transparent; }
+.pn.gen { border-color: var(--accent); background: #1a120d; }
+.arrow { color: var(--accent); font-size: 22px; text-align: center; }
+.pipe .mid { display: grid; gap: 10px; justify-items: stretch; }
+.pipe .res img { width: 100%; border-radius: 10px; display: block; box-shadow: 0 0 0 1px rgba(255,95,21,.5), 0 18px 40px -18px rgba(123,63,208,.55); }
+.pipe .res small { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+.runs { display: grid; gap: 0; }
+.run { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 24px; padding-block: 20px; border-top: 1px solid var(--line); align-items: start; }
+.run:last-child { border-bottom: 1px solid var(--line); }
+.run img { width: 100%; border-radius: 10px; display: block; }
+.run h3 { margin: 0 0 12px; font-weight: 500; font-size: 20px; text-transform: uppercase; letter-spacing: -0.03em; display: flex; gap: 12px; align-items: baseline; }
+.run h3 i { font-style: normal; color: var(--accent); font-size: 13px; }
+.line { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 12px; padding-block: 8px; }
+.line em { font-style: normal; color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: 0; padding-top: 2px; }
+.line p { margin: 0; color: #c9c4b4; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.55; letter-spacing: -0.02em; max-width: 78ch; }
+.pairs { display: grid; gap: 0; }
+.pair { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; padding-block: 16px; border-top: 1px solid var(--line); }
+.pair:last-child { border-bottom: 1px solid var(--line); }
+.pair p { margin: 0; color: var(--muted); letter-spacing: -0.02em; line-height: 1.4; }
+.pair p b { color: var(--fg); font-weight: 500; display: block; margin-bottom: 4px; }
+.pair p:last-child b::before { content: "→ "; color: var(--accent); }
+@media (max-width: 900px) { .pipe { grid-template-columns: minmax(0,1fr); } .arrow { transform: rotate(90deg); } .pipe .res { max-width: 220px; } }
+@media (max-width: 640px) { .run { grid-template-columns: 96px minmax(0,1fr); gap: 14px; } .line { grid-template-columns: minmax(0,1fr); gap: 2px; } .pair { grid-template-columns: minmax(0,1fr); gap: 8px; } }
+
+.ref-hidden.sm { aspect-ratio: auto; padding: 14px 10px; grid-auto-flow: column; gap: 10px; justify-content: start; text-align: left; place-items: center start; }
+.ref-hidden.sm svg { margin: 0; flex: none; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<header class="header wrap">
+  <a class="logo" href="home.html">Aleh Tsiusiankou</a>
+  <a class="btn" href="home.html#contact">Contact me</a>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><i>→</i><a href="home.html#works">Works</a><i>→</i><span>Sports cards</span></nav>
+    <div class="hero-meta"><b>Case study</b><span>ElevenLabs Flows · Nano Banana 2.1 · Figma</span></div>
+    <h1>Sports cards, node by node</h1>
+    <p>Two series of seven sports cards. First the animals in a summer redesign, then people in one purple and gold kit with a sunny 3D look.</p>
+    <div class="hero-strip" id="strip"></div>
+  </section>
+
+  <section class="block wrap" id="pipeline">
+    <div class="block-head"><span class="n">01</span><h2>The pipeline</h2></div>
+    <p class="lead">One generation node, four inputs. The master prompt is fixed for a whole series, only the character and scene nodes change. Pick a sport to see them swap.</p>
+    <div class="chips" id="series" role="group" aria-label="Choose a series"></div>
+    <div class="chips" id="chips" role="group" aria-label="Choose a sport"></div>
+    <div class="board" id="board">
+      <svg class="edges" id="edges" aria-hidden="true"></svg>
+      <div class="cols">
+        <div class="col c-txt">
+          <div class="col-label">Inputs</div>
+          <div class="node" id="n-pose">
+            <div class="t"><b>Pose reference</b><em>image</em></div>
+            <div class="ref-hidden sm">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <small id="pose-label">Source image, hidden</small>
+            </div>
+          </div>
+          <div class="node" id="n-master">
+            <div class="t"><b>MASTER</b><em>fixed</em></div>
+            <p class="mono" id="t-master"></p>
+          </div>
+          <div class="node live" id="n-char">
+            <div class="t"><b>CHARACTER</b><em>swap</em></div>
+            <p class="mono" id="t-char"></p>
+          </div>
+          <div class="node live" id="n-scene">
+            <div class="t"><b>SCENE</b><em>swap</em></div>
+            <p class="mono" id="t-scene"></p>
+          </div>
+        </div>
+        <div class="col c-gen">
+          <div class="col-label">Generate</div>
+          <div class="node gen" id="n-gen">
+            <div class="t"><b>Image generation</b><em>run × 1</em></div>
+            <p>Nano Banana 2.1. The three text nodes build the prompt, the pose goes to the image port.</p>
+            <div class="params"><span>2:3</span><span>1K</span><span>1 variation</span></div>
+          </div>
+        </div>
+        <div class="col c-out">
+          <div class="col-label">Result</div>
+          <div class="out" id="n-out">
+            <img id="out-img" src="" alt="">
+            <div class="figma"><i></i>Frame and label plate added in Figma</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="note"><b>Why the pose reference is locked.</b><span>It is a third-party source asset, so the board only shows that it is wired in.</span></div>
+  </section>
+
+  <section class="block wrap">
+    <div class="block-head"><span class="n">02</span><h2>Prompt rules for the 3D series</h2></div>
+    <div class="rules">
+      <div class="rule bad"><h3>Words that pushed the model to 2D</h3><div class="tags"><span>stylized</span><span>game-art</span><span>hand-painted</span><span>caricature</span><span>large expressive eyes</span><span>sun flare</span><span>warm golden grading</span></div></div>
+      <div class="rule good"><h3>Phrases that kept it a 3D render</h3><div class="tags"><span>Edit the attached image</span><span>true 3D CGI render</span><span>eyes of natural size</span><span>neutral white balance</span><span>strongly blurred background</span><span>no outline, no sticker edge</span></div></div>
+    </div>
+  </section>
+
+  <a class="marquee" href="home.html" aria-label="Back to portfolio"><div class="marquee-track" id="mq"></div></a>
+</main>
+
+<footer class="footer wrap">
+  <div class="copy">© Aleh Tsiusiankou '26</div>
+  <a href="home.html">Back to portfolio</a>
+</footer>
+
+<script>
+const BASE = "SCENE: sunny tropical stadium, bunting flags, palms, bright turquoise sky, softly blurred stands.";
+const SERIES = [
+  { name: "Series 1 · Animals", master: ["Summer redesign of winter sports cards.", "Bright tropical palette, glossy game-art look.", "KEEP pose and prop. CHANGE animal, outfit, background.", "Coral frame and wooden label plate. FORMAT 2:3."], pose: "Source card, hidden",
+    sports: [
+      { name: "Baseball", src: "sports-cards/a-baseball.webp", char: "CHARACTER: green tree frog, big orange eyes, red cap, yellow vest over a white sleeve, bat over the shoulder, open happy mouth.", scene: BASE },
+      { name: "American football", src: "sports-cards/a-american-football.webp", char: "CHARACTER: capybara with buck teeth, white and yellow helmet, lime-green jersey, ball in one arm.", scene: BASE },
+      { name: "Hockey", src: "sports-cards/a-hockey.webp", char: "CHARACTER: lion with a big orange mane, yellow headband, coral jersey with a 9, stick in one paw.", scene: BASE },
+      { name: "Ping pong", src: "sports-cards/a-table-tennis.webp", char: "CHARACTER: ring-tailed lemur, mint headband, orange tank top, green paddle, orange ball.", scene: BASE },
+      { name: "Tennis", src: "sports-cards/a-tennis.webp", char: "CHARACTER: flamingo with a white visor, white and mint top, gold necklace, racket and ball.", scene: BASE },
+      { name: "Basketball", src: "sports-cards/a-basketball.webp", char: "CHARACTER: kangaroo, pink jersey with white trim, ball in both paws, friendly smile.", scene: BASE },
+      { name: "Football", src: "sports-cards/a-football.webp", char: "CHARACTER: crocodile, yellow jersey with a 9, wide smiling mouth, ball at his feet.", scene: BASE }
+    ] },
+  { name: "Series 2 · People", master: ["Edit the attached image. True 3D CGI render, premium animated-feature look.", "KEEP pose, prop, camera, crop.", "UNIFORM royal purple + golden yellow, small gold emblem.", "LIGHT bright sunny daylight, neutral white balance. FORMAT 2:3."], pose: "pose, source hidden",
+    sports: [
+      { name: "Football", src: "sports-cards/football.webp", char: "CHARACTER: young man, olive skin, short curly dark hair with a fade, light stubble, purple and gold headband, ball under one arm.", scene: "SCENE: open stadium, sunny day, vivid blue sky, bright striped turf, softly blurred stands." },
+      { name: "Basketball", src: "sports-cards/basketball.webp", char: "CHARACTER: big muscular man, golden-blond curls, round sunglasses pushed up, wide friendly smile, round belly, ball in both hands.", scene: "SCENE: bright sunlit arena, polished wooden court, tall windows, blurred stands." },
+      { name: "Hockey", src: "sports-cards/hockey.webp", char: "CHARACTER: strong young woman, deep brown skin, braids under a visor helmet, warm smile, stick held across the body.", scene: "SCENE: open-air rink, glossy pale-blue ice, low white boards, blurred stands, soft green trees, clear blue sky." },
+      { name: "Table tennis", src: "sports-cards/table-tennis.webp", char: "CHARACTER: pretty natural-looking young woman, chestnut ponytail, hazel eyes, purple paddle, fingerless gloves.", scene: "SCENE: bright sports hall, light wooden floor, white and soft sky-blue walls, blurred cheering crowd." },
+      { name: "Tennis", src: "sports-cards/tennis.webp", char: "CHARACTER: elegant woman, silver-white curls under a purple and gold headband, gold hoop earrings, purple racket.", scene: "SCENE: sunny blue hard court, white lines, palms at both sides, blurred stands, vivid sky." },
+      { name: "American football", src: "sports-cards/american-football.webp", char: "CHARACTER: huge man, shaved head and dark beard behind a clear face guard, purple and gold helmet, ball in the crook of one arm.", scene: "SCENE: open stadium, yellow goalposts, vivid blue sky, blurred crowd, bright green turf." },
+      { name: "Baseball", src: "sports-cards/baseball.webp", char: "CHARACTER: cheerful strong man, copper-red hair, freckles, forward-facing cap, bat resting on one shoulder.", scene: "SCENE: sunny ballpark, green outfield and clay, floodlight towers, blurred stands, blue sky with clouds." }
+    ] }
+];
+let si = 1, cur = 0;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const $ = id => document.getElementById(id);
+function renderTop() {
+  $("strip").innerHTML = SERIES.flatMap(se => se.sports).map(s => `<img src="${s.src}" alt="${esc(s.name)} card">`).join("");
+  $("series").innerHTML = SERIES.map((se, k) => `<button class="chip" type="button" aria-pressed="${k === si}" data-k="${k}">${esc(se.name)}</button>`).join("");
+  $("chips").innerHTML = SERIES[si].sports.map((s, i) => `<button class="chip" type="button" aria-pressed="${i === cur}" data-i="${i}">${esc(s.name)}</button>`).join("");
+}
+$("mq").innerHTML = Array.from({ length: 8 }, () => "<span>Back to portfolio</span>").join("");
+
+function show(i) {
+  cur = i;
+  const se = SERIES[si], s = se.sports[i];
+  $("t-master").innerHTML = se.master.map(esc).join("<br>");
+  $("t-char").textContent = s.char;
+  $("t-scene").textContent = s.scene;
+  $("pose-label").textContent = si === 0 ? se.pose : s.name + " " + se.pose;
+  const img = $("out-img");
+  img.style.opacity = 0;
+  setTimeout(() => { img.onload = () => { img.style.opacity = 1; draw(); }; img.src = s.src; img.alt = s.name + " card"; }, 120);
+  document.querySelectorAll("#chips .chip").forEach((c, k) => c.setAttribute("aria-pressed", k === i));
+  ["n-char", "n-scene"].forEach(id => $(id).animate([{ borderColor: "#ff5f15" }, { borderColor: "rgba(255,95,21,.55)" }], { duration: 600 }));
+  draw();
+}
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) show(+b.dataset.i); });
+$("series").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; si = +b.dataset.k; cur = 0; renderTop(); show(0); });
+
+const NS = "http://www.w3.org/2000/svg";
+function anchor(el, side) {
+  const b = $("board").getBoundingClientRect(), r = el.getBoundingClientRect();
+  return { x: (side === "r" ? r.right : r.left) - b.left, y: r.top - b.top + r.height / 2 };
+}
+function dot(pt) { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y); c.setAttribute("r", 4); $("edges").appendChild(c); }
+function link(a, b, cls) {
+  const p = anchor($(a), "r"), q = anchor($(b), "l"), dx = Math.max(30, (q.x - p.x) * 0.5);
+  const path = document.createElementNS(NS, "path");
+  path.setAttribute("d", `M${p.x},${p.y} C${p.x + dx},${p.y} ${q.x - dx},${q.y} ${q.x},${q.y}`);
+  path.setAttribute("class", cls || "flow");
+  $("edges").appendChild(path); dot(p); dot(q);
+}
+function draw() {
+  const svg = $("edges"); svg.innerHTML = "";
+  if (innerWidth <= 900) return;
+  const b = $("board").getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
+  ["n-pose", "n-master", "n-char", "n-scene"].forEach(id => link(id, "n-gen"));
+  link("n-gen", "n-out");
+}
+addEventListener("resize", draw);
+addEventListener("load", draw);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+renderTop();
+show(0);
+</script>
+</body>
+</html>
